@@ -45,7 +45,7 @@ def save_checkpoint(path, value):
 
 
 def provenance():
-    packages = ["torch", "ncps", "gymnasium", "numpy", "scipy", "scikit-learn", "pandas", "matplotlib", "PyYAML"]
+    packages = ["torch", "ncps", "gymnasium", "stable-baselines3", "sb3-contrib", "numpy", "scipy", "scikit-learn", "pandas", "matplotlib", "PyYAML"]
     source = Path(__file__).parent
     source_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(source.glob("*.py")))).hexdigest()
     return {"python": platform.python_version(), "platform": platform.platform(), "source_hash": source_hash,

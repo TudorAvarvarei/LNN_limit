@@ -11,6 +11,7 @@ import yaml
 
 FAMILIES = ("cfc", "ltc", "gru", "lstm", "mlp", "rnn")
 TASKS = ("balance", "swingup")
+FRONT_METRICS = ("MIG", "modularity", "tree", "wang_MIG", "wang_modularity", "wang_variance")
 DEFAULTS = {
     "label": "scientific", "output": "results/study", "seed": 2026,
     "families": list(FAMILIES), "wirings": ["dense", "ncp"],
@@ -18,10 +19,11 @@ DEFAULTS = {
     "seeds": list(range(10)), "tasks": list(TASKS), "sparsities": [0.5],
     "model": {"motor_neurons": 4, "ode_unfolds": 6, "critic_width": 64},
     "env": {"horizon": 500, "dt": 0.02, "force_limit": 10., "disturbance": 5., "pulse_duration": 3},
-    "ppo": {"n_envs": 16, "rollout_steps": 128, "sequence_length": 16,
-            "minibatch_sequences": 16, "epochs": 4, "learning_rate": 0.001,
+    "training_backend": "sb3-2.5.0-contrib-2.5.0-v1",
+    "ppo": {"n_envs": 16, "rollout_steps": 128, "batch_size": 128,
+            "epochs": 10, "learning_rate": 0.0003,
             "gamma": 0.99, "gae_lambda": 0.95, "clip": 0.2, "value_coef": 0.5,
-            "entropy_coef": 0.005, "max_grad_norm": 0.5, "threads": 1},
+            "entropy_coef": 0.0, "max_grad_norm": 0.5, "threads": 1},
     "family_overrides": {},
     "evaluation": {"episodes": 100, "dwell": 50, "final_window": 200, "failure_cost": 1000.,
                    "recovery_dwell": 10},
@@ -30,7 +32,8 @@ DEFAULTS = {
     "analysis": {"bootstrap": 200, "survival_min": 0.95, "swingup_min": 0.8, "balance_cost_ratio_max": 2.,
                  "balanced_min": 0.8, "tree_fidelity_min": 0.5, "active_min": 0.8,
                  "match_relative_cost": 0.1, "match_success": 0.05,
-                 "budget_axes": ["actual_steps", "training_seconds"]},
+                 "budget_axes": ["actual_steps", "training_seconds"],
+                 "front_metrics": list(FRONT_METRICS)},
 }
 
 
@@ -81,8 +84,14 @@ def validate(c):
         raise ValueError("NCP sizes must exceed motor_neurons + 2")
     if any(not 0 <= v <= 0.9 for v in c["sparsities"]):
         raise ValueError("NCPS sparsities must be in [0, 0.9]")
+    if c["training_backend"] != DEFAULTS["training_backend"]:
+        raise ValueError("Unsupported training backend; legacy configurations are evaluation-only")
     for ppo in [c["ppo"], *[merge(c["ppo"], v) for v in c["family_overrides"].values()]]:
-        for key in ("n_envs", "rollout_steps", "sequence_length", "minibatch_sequences", "epochs", "threads"):
+        if set(ppo) - set(DEFAULTS["ppo"]):
+            raise ValueError("Unknown PPO options; use batch_size instead of sequence_length/minibatch_sequences")
+        if ppo["n_envs"] * ppo["rollout_steps"] < 2 or ppo["batch_size"] < 2:
+            raise ValueError("SB3 advantage normalization requires rollout and batch sizes >=2")
+        for key in ("n_envs", "rollout_steps", "batch_size", "epochs", "threads"):
             if not isinstance(ppo[key], int) or ppo[key] < 1:
                 raise ValueError(f"PPO {key} must be positive")
     if c["env"]["horizon"] < 20 or c["env"]["dt"] <= 0 or c["env"]["force_limit"] <= 0:
@@ -97,6 +106,9 @@ def validate(c):
         raise ValueError("Unknown family override")
     if not c["analysis"]["budget_axes"] or set(c["analysis"]["budget_axes"]) - {"actual_steps", "training_seconds"}:
         raise ValueError("Unknown Pareto budget axis")
+    metrics = c["analysis"].get("front_metrics", FRONT_METRICS)
+    if not metrics or len(set(metrics)) != len(metrics) or set(metrics) - set(FRONT_METRICS):
+        raise ValueError("Unknown or duplicate Pareto interpretability objective")
 
 
 def make_manifest(c):
@@ -107,6 +119,7 @@ def make_manifest(c):
             spec["topology_seed"] = seed_for(c["seed"], "topology", task, size, replicate)
             identity = {"spec": spec, "model": c["model"], "env": c["env"],
                         "ppo": merge(c["ppo"], c["family_overrides"].get(family, {})),
+                        **({"training_backend": c["training_backend"]} if "training_backend" in c else {}),
                         "base_seed": c["seed"], "label": c["label"]}
             spec["run_id"] = f"{task}-{family}-{wiring}-h{size}-s{replicate}-{digest(identity)[:10]}"
             runs.append(spec)
