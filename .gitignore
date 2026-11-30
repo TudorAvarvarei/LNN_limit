@@ -7,3 +7,4 @@ results/
 tests/
 AGENT_IMPLEMENTATION_PROMPT.md
 docs/
+.vscode/

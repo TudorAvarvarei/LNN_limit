@@ -1,4 +1,4 @@
-"""Held-out neuron trees and canonical common-physics MIG/modularity."""
+"""Held-out neuron trees, physical-factor scores, and Wang tree-factor scores."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,12 +6,17 @@ from pathlib import Path
 import joblib
 import numpy as np
 import torch
-from sklearn.metrics import r2_score
+from sklearn.metrics.cluster import entropy as sklearn_entropy
+from sklearn.metrics import mutual_info_score, r2_score
 from sklearn.tree import DecisionTreeRegressor
 
 from .evaluation import make_probes
-from .io import write_json
+from .io import read_json, write_json
 from .training import load_agent
+from .wang import score_wang
+
+SCHEMA_VERSION = 4
+WANG_METRICS = ("wang_MIG", "wang_modularity", "wang_response_variance")
 
 
 def edges_fit(values, bins):
@@ -19,19 +24,11 @@ def edges_fit(values, bins):
 
 
 def entropy(values):
-    _, counts = np.unique(values, return_counts=True)
-    p = counts/counts.sum()
-    return float(-np.sum(p*np.log(p)))
+    return float(sklearn_entropy(values))
 
 
 def mutual_information(x, y):
-    _, x = np.unique(x, return_inverse=True)
-    _, y = np.unique(y, return_inverse=True)
-    joint = np.bincount(x*(y.max()+1)+y, minlength=(x.max()+1)*(y.max()+1)).reshape(x.max()+1, y.max()+1).astype(float)
-    joint /= joint.sum()
-    product = joint.sum(1, keepdims=True)*joint.sum(0, keepdims=True)
-    valid = joint > 0
-    return float(np.sum(joint[valid]*np.log(joint[valid]/product[valid])))
+    return float(mutual_info_score(x, y))
 
 
 def conditional_mi(x, y, z):
@@ -50,20 +47,28 @@ def disentanglement(train_z, test_z, train_factors, test_factors, bins=10):
     if len(z_edges) >= 2:
         ordered = np.sort(matrix[:, valid], axis=0)
         gaps = (ordered[-1]-ordered[-2])/entropies[valid]
+    # Same short score formulas as disentanglement_lib's MIG/modularity.
+    # Discretization remains train-fitted quantiles for held-out cart-pole probes;
+    # this is not the library's full ground-truth-data benchmark protocol.
     mods = np.zeros(len(z_edges))
     if np.sum(valid) >= 2:
-        M = matrix[:, valid]
-        for i, row in enumerate(M):
-            maximum = row.max()
-            if maximum > 1e-12:
-                mods[i] = 1 - (np.sum(row**2)-maximum**2)/((len(row)-1)*maximum**2)
+        squared = matrix[:, valid]**2
+        maximum = squared.max(axis=1)
+        np.divide(squared.sum(axis=1)-maximum, (valid.sum()-1)*maximum,
+                  out=mods, where=maximum > 0)
+        mods = np.where(maximum > 0, 1-mods, 0.)
     info = matrix.max(axis=1) > 1e-12
     return {"MIG": float(np.mean(gaps)) if len(gaps) else None,
             "modularity": float(mods.mean()) if np.sum(valid) >= 2 else None,
             "modularity_informative": float(mods[info].mean()) if info.any() and np.sum(valid)>=2 else None,
             "informative_fraction": float(info.mean()), "valid_factors": int(valid.sum()),
             "mi_matrix": matrix.tolist(), "factor_entropies": entropies.tolist(),
-            "activation_edges": [e.tolist() for e in z_edges], "factor_edges": [e.tolist() for e in f_edges]}
+            "activation_edges": [e.tolist() for e in z_edges], "factor_edges": [e.tolist() for e in f_edges],
+            "mi_estimator": "sklearn.metrics.mutual_info_score; discrete empirical MI in nats",
+            "entropy_estimator": "sklearn.metrics.cluster.entropy; empirical labels in nats",
+            "binning": "train_fitted_quantiles; test_scored; entropy_zero_factors_omitted",
+            "score_definition": "disentanglement_lib MIG and modularity formulas; held-out probe protocol",
+            "definition_reference": "https://github.com/google-research/disentanglement_lib/tree/master/disentanglement_lib/evaluation/metrics"}
 
 
 def split_masks(episodes, split, burn_in):
@@ -108,6 +113,8 @@ def score(bank, activations, cfg, directory):
                   train_samples=int(train.sum()), validation_samples=int(validation.sum()), test_samples=int(test.sum()),
                   vocabulary=["x", "x_dot", "wrapped_theta", "theta_dot"], calibration="canonical_uncalibrated", neurons=neurons)
     result["tree_r2_coverage_weighted"] = result["tree_r2"]*coverage if result["tree_r2"] is not None else None
+    result.update(score_wang(trees, factors[train], factors[test], activations[train],
+                             activations[test], cfg["bins"], directory))
     write_json(directory/"metrics.json", result)
     joblib.dump(trees, directory/"trees.joblib")
     np.savez_compressed(directory/"activations.npz", activations=activations, episode=bank["episode"], split=bank["split"], train=train, test=test)
@@ -117,23 +124,38 @@ def score(bank, activations, cfg, directory):
 def interpret_checkpoint(path, root, force=False):
     path = Path(path)
     directory = path.parent/"interpretability"/path.stem
-    if (directory/"complete.json").exists() and not force:
-        return
+    marker = directory/"complete.json"
+    previous = read_json(marker) if marker.exists() else {}
+    if previous.get("schema_version", 1) >= SCHEMA_VERSION and not force:
+        if all((directory/mode/"metrics.json").exists() and
+               all(key in read_json(directory/mode/"metrics.json") for key in WANG_METRICS) and
+               (directory/mode/"wang_tables.npz").exists() for mode in ("shared", "on_policy")):
+            return
     agent, ckpt = load_agent(path)
     c, spec = ckpt["config"], ckpt["spec"]
     probe_dir = make_probes(c, root)
     with np.load(probe_dir/(spec["task"]+".npz")) as data:
         bank = dict(data)
-    activations = []
-    with torch.no_grad():
-        state = agent.actor.initial_state(1)
-        previous = -1
-        for obs, episode_id in zip(bank["observations"], bank["episode"]):
-            if episode_id != previous:
-                state = agent.actor.initial_state(1)
-            _, state, z = agent.actor.step(torch.from_numpy(obs)[None], state)
-            activations.append(z.numpy()[0])
-            previous = episode_id
+    activations = None
+    cache = directory/"shared"/"activations.npz"
+    if not force and cache.exists() and previous.get("probe") == str(probe_dir):
+        with np.load(cache) as saved:
+            if (np.array_equal(saved["episode"], bank["episode"]) and
+                    np.array_equal(saved["split"], bank["split"]) and
+                    saved["activations"].shape == (len(bank["episode"]), spec["size"])):
+                activations = saved["activations"].copy()
+    if activations is None:
+        responses = []
+        with torch.no_grad():
+            state = agent.actor.initial_state(1)
+            previous_episode = -1
+            for obs, episode_id in zip(bank["observations"], bank["episode"]):
+                if episode_id != previous_episode:
+                    state = agent.actor.initial_state(1)
+                _, state, z = agent.actor.step(torch.from_numpy(obs)[None], state)
+                responses.append(z.numpy()[0])
+                previous_episode = episode_id
+        activations = np.asarray(responses)
     score(bank, np.asarray(activations), c["probe"], directory/"shared")
     on_policy = path.parent/"evaluation"/path.stem/"disturbed.npz"
     if not on_policy.exists():
@@ -147,4 +169,6 @@ def interpret_checkpoint(path, root, force=False):
     splits[max(1, len(ids)//2):max(1, len(ids)//2)+max(1, len(ids)//5)] = 1
     policy_bank["split"] = splits[policy_bank["episode"]]
     score(policy_bank, policy_bank["activations"], c["probe"], directory/"on_policy")
-    write_json(directory/"complete.json", {"status": "complete", "probe": str(probe_dir), "calibration": "Canonical MIG and modularity; no learned leaf-factor calibration"})
+    write_json(marker, {"status": "complete", "schema_version": SCHEMA_VERSION,
+                        "probe": str(probe_dir), "metrics": ["MIG", "modularity", *WANG_METRICS],
+                        "calibration": "Physical factors: canonical; Wang tree factors: Appendix C lower-bound approximation"})

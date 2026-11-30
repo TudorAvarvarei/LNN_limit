@@ -8,8 +8,7 @@ env:
 ppo:
   n_envs: 2
   rollout_steps: 32
-  sequence_length: 8
-  minibatch_sequences: 4
+  batch_size: 32
   epochs: 1
 evaluation:
   episodes: 6

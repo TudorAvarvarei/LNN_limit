@@ -46,7 +46,7 @@ def episode(task, c, seed, agent=None, controller=None, disturbed=True, excitati
         if agent is not None:
             with torch.no_grad():
                 mean, state, activation = agent.actor.step(torch.from_numpy(obs)[None], state)
-                action = mean.tanh().numpy()[0]
+                action = agent.actor.deterministic_action(mean).numpy()[0]
                 responses.append(activation.numpy()[0])
         else:
             action = controller(env.state)

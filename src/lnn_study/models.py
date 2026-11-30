@@ -1,8 +1,6 @@
 """Official dense cells and explicitly labeled masked NCP-template extensions."""
 from __future__ import annotations
 
-import math
-
 import numpy as np
 import torch
 from ncps.torch import CfC, LTC
@@ -11,6 +9,10 @@ from ncps.torch.ltc_cell import LTCCell
 from ncps.wirings import AutoNCP
 from torch import nn
 from torch.nn import functional as F
+from torch.nn.utils import parametrize
+from stable_baselines3.common.policies import ActorCriticPolicy
+from stable_baselines3.common.torch_layers import MlpExtractor
+from sb3_contrib.common.recurrent.policies import RecurrentActorCriticPolicy
 
 
 def map_state(function, state):
@@ -21,8 +23,17 @@ def reset_state(state, starts):
     return map_state(lambda s: s * (~starts).to(s.dtype).unsqueeze(-1), state)
 
 
+class WeightMask(nn.Module):
+    def __init__(self, mask):
+        super().__init__()
+        self.register_buffer("mask", mask.clone())
+
+    def forward(self, weight):
+        return weight * self.mask
+
+
 class MaskedCell(nn.Module):
-    """PyTorch RNN/GRU/LSTM equations; masks apply on every forward pass."""
+    """Native PyTorch cells with persistent weight parametrizations."""
     def __init__(self, family, inputs, hidden, input_mask, recurrent_mask):
         super().__init__()
         self.family = family
@@ -30,22 +41,20 @@ class MaskedCell(nn.Module):
         gates = {"rnn": 1, "gru": 3, "lstm": 4}[family]
         self.register_buffer("mask_ih", torch.as_tensor(input_mask, dtype=torch.float32).repeat(gates, 1))
         self.register_buffer("mask_hh", torch.as_tensor(recurrent_mask, dtype=torch.float32).repeat(gates, 1))
+        parametrize.register_parametrization(self.cell, "weight_ih", WeightMask(self.mask_ih))
+        parametrize.register_parametrization(self.cell, "weight_hh", WeightMask(self.mask_hh))
 
     def forward(self, x, state):
-        h = state[0] if self.family == "lstm" else state
-        a = F.linear(x, self.cell.weight_ih * self.mask_ih, self.cell.bias_ih)
-        b = F.linear(h, self.cell.weight_hh * self.mask_hh, self.cell.bias_hh)
-        if self.family == "rnn":
-            return torch.tanh(a+b)
-        if self.family == "gru":
-            ar, az, an = a.chunk(3, -1)
-            br, bz, bn = b.chunk(3, -1)
-            r, z = torch.sigmoid(ar+br), torch.sigmoid(az+bz)
-            n = torch.tanh(an + r*bn)  # PyTorch resets AFTER the recurrent affine.
-            return (1-z)*n + z*h
-        i, f, g, o = (a+b).chunk(4, -1)
-        c = torch.sigmoid(f)*state[1] + torch.sigmoid(i)*torch.tanh(g)
-        return torch.sigmoid(o)*torch.tanh(c), c
+        return self.cell(x, state)
+
+    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
+        # Read legacy masked-cell checkpoints without changing their predictions.
+        for name in ("weight_ih", "weight_hh"):
+            old = prefix + "cell." + name
+            if old in state_dict:
+                state_dict[prefix + "cell.parametrizations." + name + ".original"] = state_dict.pop(old)
+                state_dict[prefix + "cell.parametrizations." + name + ".0.mask"] = state_dict[prefix + "mask_" + name[-2:]].clone()
+        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
 
 
 class MaskedLinear(nn.Linear):
@@ -61,6 +70,7 @@ class Actor(nn.Module):
     def __init__(self, spec, model_config, dt=.02):
         super().__init__()
         self.spec, self.dt = spec, dt
+        self.action_transform = "tanh"  # Legacy checkpoints; SB3 policies set "clip".
         self.family, self.size = spec["family"], spec["size"]
         self.inputs = 4 if spec["task"] == "balance" else 5
         self.register_buffer("observation_scale", torch.tensor([2.4, 3., .21, 3.] if self.inputs == 4 else [2.4, 3., 1., 1., 3.]))
@@ -147,13 +157,8 @@ class Actor(nn.Module):
             responses.append(activation)
         return torch.stack(means), state, torch.stack(responses)
 
-    def distribution(self, means):
-        return torch.distributions.Normal(means, self.log_std.clamp(-5, 2).exp())
-
-
-def squashed_log_prob(distribution, latent):
-    log_jacobian = 2 * (math.log(2) - latent - F.softplus(-2*latent))
-    return (distribution.log_prob(latent) - log_jacobian).sum(-1)
+    def deterministic_action(self, means):
+        return means.clamp(-1, 1) if self.action_transform == "clip" else means.tanh()
 
 
 class Agent(nn.Module):
@@ -166,14 +171,109 @@ class Agent(nn.Module):
     def value(self, observations):
         return self.critic((observations/self.actor.observation_scale).clamp(-10, 10)).squeeze(-1)
 
+    @classmethod
+    def from_policy(cls, policy):
+        agent = cls.__new__(cls)
+        nn.Module.__init__(agent)
+        agent.actor = policy.study_actor
+        agent.critic = nn.Sequential(policy.mlp_extractor.network.value_net, policy.value_net)
+        return agent
+
+
+class StudyExtractor(nn.Module):
+    """SB3 critic network and the study's actor, without a shared recurrent critic."""
+    def __init__(self, spec, model_config, dt, recurrent):
+        super().__init__()
+        inputs = 4 if spec["task"] == "balance" else 5
+        width = model_config["critic_width"]
+        self.network = MlpExtractor(inputs, dict(pi=[], vf=[width, width]), nn.Tanh)
+        self.register_buffer("scale", torch.tensor([2.4, 3., .21, 3.] if inputs == 4 else [2.4, 3., 1., 1., 3.]))
+        self.actor = None if recurrent else Actor(spec, model_config, dt)
+        self.latent_dim_pi, self.latent_dim_vf = 1, width
+
+    def forward_actor(self, features):
+        if self.actor is None:
+            return features  # recurrent adapter already returns action means
+        return self.actor.step(features, self.actor.initial_state(len(features)))[0]
+
+    def forward_critic(self, features):
+        return self.network.forward_critic((features/self.scale).clamp(-10, 10))
+
+    def forward(self, features):
+        return self.forward_actor(features), self.forward_critic(features)
+
+
+class RecurrentAdapter(nn.Module):
+    """Expose study cells through SB3-contrib's (h, c) sequence interface.
+
+    Only LSTM uses c; all other recurrent families carry their state in h.
+    Episode resets, sequence padding, minibatches and losses belong to SB3.
+    """
+    def __init__(self, actor):
+        super().__init__()
+        self.actor = actor
+        self.input_size, self.hidden_size, self.num_layers = actor.inputs, actor.size, 1
+
+    def forward(self, observations, states):
+        h, c = states
+        state = (h[0], c[0]) if self.actor.family == "lstm" else h[0]
+        starts = torch.zeros(observations.shape[:2], dtype=torch.bool, device=observations.device)
+        means, state, _ = self.actor.sequence(observations, state, starts)
+        h, c = state if isinstance(state, tuple) else (state, torch.zeros_like(state))
+        return means, (h.unsqueeze(0), c.unsqueeze(0))
+
+
+class StudyPolicyMixin:
+    def _get_constructor_parameters(self):
+        return {**super()._get_constructor_parameters(), "spec": self.study_spec,
+                "model_config": self.study_model_config, "dt": self.study_dt}
+
+    def _build_mlp_extractor(self):
+        self.mlp_extractor = StudyExtractor(self.study_spec, self.study_model_config, self.study_dt,
+                                           recurrent=self.study_spec["family"] != "mlp")
+
+    def _finish_study_policy(self, lr_schedule):
+        self.study_actor.action_transform = "clip"
+        nn.init.constant_(self.study_actor.log_std, self.log_std_init)
+        nn.init.orthogonal_(self.study_actor.head.weight, gain=.01)
+        nn.init.zeros_(self.study_actor.head.bias)
+        self.action_net = nn.Identity()  # The actor includes its action head.
+        self.log_std = self.study_actor.log_std
+        self.optimizer = self.optimizer_class(self.parameters(), lr=lr_schedule(1), **self.optimizer_kwargs)
+
+
+class StudyPolicy(StudyPolicyMixin, ActorCriticPolicy):
+    def __init__(self, observation_space, action_space, lr_schedule, *, spec, model_config, dt, **kwargs):
+        self.study_spec, self.study_model_config, self.study_dt = spec, model_config, dt
+        super().__init__(observation_space, action_space, lr_schedule, **kwargs)
+        self._finish_study_policy(lr_schedule)
+
+    @property
+    def study_actor(self):
+        return self.mlp_extractor.actor
+
+
+class StudyRecurrentPolicy(StudyPolicyMixin, RecurrentActorCriticPolicy):
+    def __init__(self, observation_space, action_space, lr_schedule, *, spec, model_config, dt, **kwargs):
+        self.study_spec, self.study_model_config, self.study_dt = spec, model_config, dt
+        super().__init__(observation_space, action_space, lr_schedule, lstm_hidden_size=spec["size"],
+                         enable_critic_lstm=False, shared_lstm=False, **kwargs)
+        self.lstm_actor = RecurrentAdapter(Actor(spec, model_config, dt))
+        self.critic = nn.Identity()
+        self._finish_study_policy(lr_schedule)
+
+    @property
+    def study_actor(self):
+        return self.lstm_actor.actor
+
 
 def architecture(actor, critic=None):
     """Audit each native/custom pathway, including unmasked CfC time gates."""
     masks = {}
     for prefix, module in actor.named_modules():
         if isinstance(module, MaskedCell):
-            masks[prefix+".cell.weight_ih"] = module.mask_ih
-            masks[prefix+".cell.weight_hh"] = module.mask_hh
+            masks[prefix+".cell.parametrizations.weight_ih.original"] = module.mask_ih
+            masks[prefix+".cell.parametrizations.weight_hh.original"] = module.mask_hh
         elif isinstance(module, MaskedLinear):
             masks[prefix+".weight"] = module.mask
         elif isinstance(module, CfCCell) and module.sparsity_mask is not None:

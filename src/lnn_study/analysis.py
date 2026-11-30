@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from .config import make_manifest, seed_for
+from .config import FRONT_METRICS, make_manifest, seed_for
 from .evaluation import evaluate_references
 from .io import read_json, write_json
 
@@ -20,6 +20,16 @@ METRICS = ["J_safe", "cost_ratio", "success", "balanced_final", "survival", "rec
            "force_rms", "saturation", "chattering", "capture_steps", "training_seconds", "actual_steps",
            "actor_effective", "actor_stored", "core_unique_edges", "shared_MIG", "shared_modularity",
            "shared_tree_r2", "shared_tree_leaves", "shared_active_fraction", "on_policy_MIG", "on_policy_modularity", "on_policy_tree_r2"]
+WANG_METRICS = ("wang_MIG", "wang_modularity", "wang_response_variance")
+METRICS += [mode+"_"+metric for mode in ("shared", "on_policy") for metric in WANG_METRICS]
+FRONT_OBJECTIVES = {
+    "MIG": ("shared_MIG", -1), "modularity": ("shared_modularity", -1),
+    "tree": ("shared_tree_leaves", 1), "wang_MIG": ("shared_wang_MIG", -1),
+    "wang_modularity": ("shared_wang_modularity", -1),
+    "wang_variance": ("shared_wang_response_variance", 1),
+}
+VALIDITY_METRICS = ("shared_MIG", "shared_modularity", "shared_tree_r2",
+                    *["shared_"+metric for metric in WANG_METRICS])
 
 
 def nondominated(values):
@@ -39,7 +49,7 @@ def aggregate(raw, expected):
     grouped = raw.groupby(KEYS, dropna=False)
     summary = grouped[METRICS].mean().reset_index()
     summary["n"] = grouped.size().to_numpy()
-    for metric in ("shared_MIG", "shared_modularity", "shared_tree_r2"):
+    for metric in VALIDITY_METRICS:
         summary[metric+"_n"] = grouped[metric].count().to_numpy()
     summary["complete"] = summary["n"] == expected
     summary["cell_id"] = ["-".join(str(row[k]) for k in KEYS) for _, row in summary.iterrows()]
@@ -47,6 +57,7 @@ def aggregate(raw, expected):
 
 
 def front(summary, task, scope, metric, settings, budget="actual_steps"):
+    interpretation, interpretation_direction = FRONT_OBJECTIVES[metric]
     table = summary[summary.task == task].copy()
     if scope != "pooled":
         table = table[table.family == scope].copy()
@@ -63,9 +74,7 @@ def front(summary, task, scope, metric, settings, budget="actual_steps"):
     if metric == "tree":
         feasible &= table.shared_tree_r2 >= settings["tree_fidelity_min"]
         feasible &= table.shared_tree_r2_n == table.n
-        interpretation, interpretation_direction = "shared_tree_leaves", 1
     else:
-        interpretation, interpretation_direction = "shared_"+metric, -1
         feasible &= table[interpretation+"_n"] == table.n
     values = table[[performance, "actor_effective", interpretation, budget]].to_numpy(float)
     values *= np.array([direction, 1, interpretation_direction, 1])
@@ -77,7 +86,44 @@ def front(summary, task, scope, metric, settings, budget="actual_steps"):
     table["scope"], table["interpretability_objective"] = scope, metric
     table["performance_objective"] = performance
     table["budget_objective"] = budget
+    table["performance_direction"] = "min" if direction == 1 else "max"
+    table["size_objective"], table["size_direction"] = "actor_effective", "min"
+    table["interpretability_column"] = interpretation
+    table["interpretability_direction"] = "min" if interpretation_direction == 1 else "max"
+    table["budget_direction"], table["interpretability_data"] = "min", "shared"
     return table
+
+
+def front_definitions(c):
+    """Machine-readable definitions, including fronts with no feasible points."""
+    settings = c["analysis"]
+    definitions = []
+    for task, scope, metric, budget in itertools.product(
+            c["tasks"], ["pooled", *c["families"]], settings.get("front_metrics", FRONT_METRICS),
+            settings.get("budget_axes", ["actual_steps"])):
+        interpretation, sign = FRONT_OBJECTIVES[metric]
+        filters = {"complete_configured_seeds": True, "shared_active_fraction_min": settings["active_min"],
+                   "finite_all_objectives": True, "defined_metric_for_every_seed": True}
+        if task == "balance":
+            filters["survival_min"] = settings["survival_min"]
+        else:
+            filters.update(success_min=settings["swingup_min"], balanced_final_min=settings["balanced_min"])
+        if metric == "tree":
+            filters["shared_tree_r2_min"] = settings["tree_fidelity_min"]
+        definitions.append({"task": task, "scope": scope, "interpretability_objective": metric,
+                            "budget_objective": budget, "objectives": [
+                                {"column": "J_safe" if task == "balance" else "success", "direction": "min" if task == "balance" else "max"},
+                                {"column": "actor_effective", "direction": "min"},
+                                {"column": interpretation, "direction": "min" if sign == 1 else "max"},
+                                {"column": budget, "direction": "min"}], "filters": filters})
+    return {"definitions": definitions, "count": len(definitions),
+            "point": "episode means within seed, then equal seed means per task/family/wiring/size/sparsity/requested_budget",
+            "competition": "all sizes, wirings, sparsities and budgets in each scope compete together",
+            "performance_data": "disturbed evaluation suite", "interpretability_data": "shared held-out probes",
+            "size_units": "structurally active trainable actor scalars, including head and log_std, excluding critic",
+            "training_seconds": "rollout and optimization only; hardware/load dependent",
+            "dominance": "no worse on all four objectives, strictly better on at least one; ties retained",
+            "uncertainty": "point-estimate fronts plus whole-seed bootstrap membership frequencies; no interval-dominance front"}
 
 
 def collect(root, c):
@@ -122,8 +168,8 @@ def collect(root, c):
                 row[key] = metadata["architecture"][key]
             for mode in ("shared", "on_policy"):
                 scores = read_json(ip_dir/mode/"metrics.json")
-                for key in ("MIG", "modularity", "tree_r2", "tree_leaves", "active_fraction"):
-                    row[mode+"_"+key] = scores[key]
+                for key in ("MIG", "modularity", "tree_r2", "tree_leaves", "active_fraction", *WANG_METRICS):
+                    row[mode+"_"+key] = scores.get(key)
             rows.append(row)
     return pd.DataFrame(rows), statuses
 
@@ -141,15 +187,17 @@ def matched_comparisons(summary, settings):
             rows.append({"task": a["task"], "size": a["size"], "budget": a.requested_budget,
                          "a": a.cell_id, "b": b.cell_id, "performance_distance": distance, "matched": supported,
                          "MIG_difference": a.shared_MIG-b.shared_MIG, "modularity_difference": a.shared_modularity-b.shared_modularity,
-                         "tree_r2_difference": a.shared_tree_r2-b.shared_tree_r2})
-    return pd.DataFrame(rows, columns=["task", "size", "budget", "a", "b", "performance_distance", "matched", "MIG_difference", "modularity_difference", "tree_r2_difference"])
+                         "tree_r2_difference": a.shared_tree_r2-b.shared_tree_r2,
+                         **{key+"_difference": a["shared_"+key]-b["shared_"+key] for key in WANG_METRICS}})
+    return pd.DataFrame(rows, columns=["task", "size", "budget", "a", "b", "performance_distance", "matched", "MIG_difference", "modularity_difference", "tree_r2_difference",
+                                       *[key+"_difference" for key in WANG_METRICS]])
 
 
 def plots(summary, c, directory):
     for task in c["tasks"]:
         subset = summary[summary.task == task]
         performance = "J_safe" if task == "balance" else "success"
-        for metric in (performance, "shared_MIG", "shared_modularity"):
+        for metric in (performance, "shared_MIG", "shared_modularity", *["shared_"+key for key in WANG_METRICS]):
             fig, axes = plt.subplots(len(c["families"]), len(c["wirings"]), squeeze=False, figsize=(8, max(3, 1.9*len(c["families"]))))
             for i, family in enumerate(c["families"]):
                 for j, wiring in enumerate(c["wirings"]):
@@ -198,9 +246,11 @@ def analyze(root, c):
     summary = aggregate(raw, len(c["seeds"]))
     scopes = ["pooled", *c["families"]]
     settings = c["analysis"]
+    definitions = front_definitions(c)
+    write_json(directory/"front_definitions.json", definitions)
     def fronts(table):
         parts = [front(table, task, scope, metric, settings, budget) for task in c["tasks"] for scope in scopes
-                 for metric in ("MIG", "modularity", "tree") for budget in settings.get("budget_axes", ["actual_steps"])]
+                 for metric in settings.get("front_metrics", FRONT_METRICS) for budget in settings.get("budget_axes", ["actual_steps"])]
         return pd.concat(parts, ignore_index=True)
     point_fronts = fronts(summary)
     rng = np.random.default_rng(seed_for(c["seed"], "analysis_bootstrap"))
@@ -219,11 +269,13 @@ def analyze(root, c):
         for row in fronts(boot).itertuples():
             key = (row.cell_id, row.scope, row.interpretability_objective, row.budget_objective)
             memberships[key] = memberships.get(key, 0) + int(row.pareto)
+    intervals = {}
     for metric in METRICS:
         estimates = pd.DataFrame({i: table[metric] for i, table in enumerate(sampled_metrics)})
         low, high = estimates.quantile(.025, axis=1), estimates.quantile(.975, axis=1)
-        summary[metric+"_ci_low"] = summary.cell_id.map(low)
-        summary[metric+"_ci_high"] = summary.cell_id.map(high)
+        intervals[metric+"_ci_low"] = summary.cell_id.map(low)
+        intervals[metric+"_ci_high"] = summary.cell_id.map(high)
+    summary = pd.concat([summary, pd.DataFrame(intervals, index=summary.index)], axis=1)
     summary["performance_feasibility_frequency"] = summary.cell_id.map(lambda key: feasible_counts.get(key, 0)/settings["bootstrap"])
     point_fronts["membership_frequency"] = [memberships.get((r.cell_id, r.scope, r.interpretability_objective, r.budget_objective), 0)/settings["bootstrap"] for r in point_fronts.itertuples()]
     summary.to_csv(directory/"summary.csv", index=False)
@@ -261,10 +313,12 @@ def analyze(root, c):
     pd.DataFrame(interaction_rows, columns=["task", "family", "wiring", "sparsity", "small", "large", "early", "late", "small_relative_improvement", "ci_low", "ci_high"]).to_csv(directory/"budget_size_interactions.csv", index=False)
     plots(summary, c, directory)
     write_json(directory/"analysis_settings.json", {"settings": settings, "label": c["label"], "bootstrap_unit": "whole training seed, with all budgets retained", "matched_pairs": int(matches.matched.sum()),
-                                                  "scope": "Canonical physics factors; associations are descriptive. Dense/structured depth differs. No significance tests performed."})
+                                                  "scope": "Canonical physical factors and Wang learned tree predicates; associations are descriptive. Dense/structured depth differs. No significance tests performed."})
     (directory/"REPORT.md").write_text(f"# Cart pole results\n\nLabel: **{c['label']}**. " + ("These are software smoke checks, not scientific evidence. " if c["label"] == "smoke" else "") +
         f"Analyzed {len(raw)} seed checkpoints in {len(summary)} cells; {int(summary.complete.sum())} have all configured seeds.\n\n"
+        f"Calculated {definitions['count']} frontier definitions (including empty sets); see front_definitions.json for exact objectives, directions, scopes and filters. "
         "See summary.csv for seed means and 95% whole-seed bootstrap intervals, pareto.csv for feasible non-dominated sets, and performance_matches.csv for matched comparisons and their support. "
         "Bootstrap intervals measure training-seed uncertainty conditional on this fixed evaluation suite. They do not include new test-suite uncertainty. "
         "Minimum sizes use point-estimate performance thresholds, not a proof of capacity. Failed/missing run statuses are recorded separately.\n")
-    return {"seed_checkpoints": len(raw), "cells": len(summary), "frontier_rows": int(point_fronts.pareto.sum()), "matched_pairs": int(matches.matched.sum())}
+    return {"seed_checkpoints": len(raw), "cells": len(summary), "front_definitions": definitions["count"],
+            "frontier_rows": int(point_fronts.pareto.sum()), "matched_pairs": int(matches.matched.sum())}
