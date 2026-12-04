@@ -1,0 +1,908 @@
+lnn_study: command not found
+[1/1440] train balance-cfc-dense-h8-s0-35d19cd61e
+{"run_id": "balance-cfc-dense-h8-s0-35d19cd61e", "status": "complete", "steps": 5000000}
+[2/1440] train balance-cfc-dense-h8-s1-59e1fd2994
+{"run_id": "balance-cfc-dense-h8-s1-59e1fd2994", "status": "complete", "steps": 5000000}
+[3/1440] train balance-cfc-dense-h8-s2-08fa33d493
+{"run_id": "balance-cfc-dense-h8-s2-08fa33d493", "status": "complete", "steps": 5000000}
+[4/1440] train balance-cfc-dense-h8-s3-ea6f8afd67
+{"run_id": "balance-cfc-dense-h8-s3-ea6f8afd67", "status": "complete", "steps": 5000000}
+[5/1440] train balance-cfc-dense-h8-s4-b643aaa04e
+{"run_id": "balance-cfc-dense-h8-s4-b643aaa04e", "status": "complete", "steps": 5000000}
+[6/1440] train balance-cfc-dense-h8-s5-e23dae5f42
+{"run_id": "balance-cfc-dense-h8-s5-e23dae5f42", "status": "complete", "steps": 5000000}
+[7/1440] train balance-cfc-dense-h8-s6-a70294859f
+{"run_id": "balance-cfc-dense-h8-s6-a70294859f", "status": "complete", "steps": 5000000}
+[8/1440] train balance-cfc-dense-h8-s7-9e48ef8e75
+{"run_id": "balance-cfc-dense-h8-s7-9e48ef8e75", "status": "complete", "steps": 5000000}
+[9/1440] train balance-cfc-dense-h8-s8-a50f82dee8
+{"run_id": "balance-cfc-dense-h8-s8-a50f82dee8", "status": "complete", "steps": 5000000}
+[10/1440] train balance-cfc-dense-h8-s9-405e166024
+{"run_id": "balance-cfc-dense-h8-s9-405e166024", "status": "complete", "steps": 5000000}
+[11/1440] train balance-cfc-dense-h12-s0-1b301ca5bf
+{"run_id": "balance-cfc-dense-h12-s0-1b301ca5bf", "status": "complete", "steps": 5000000}
+[12/1440] train balance-cfc-dense-h12-s1-db34212587
+{"run_id": "balance-cfc-dense-h12-s1-db34212587", "status": "complete", "steps": 5000000}
+[13/1440] train balance-cfc-dense-h12-s2-bd99ec54c2
+{"run_id": "balance-cfc-dense-h12-s2-bd99ec54c2", "status": "complete", "steps": 5000000}
+[14/1440] train balance-cfc-dense-h12-s3-569b3778a6
+{"run_id": "balance-cfc-dense-h12-s3-569b3778a6", "status": "complete", "steps": 5000000}
+[15/1440] train balance-cfc-dense-h12-s4-61ad4e1566
+{"run_id": "balance-cfc-dense-h12-s4-61ad4e1566", "status": "complete", "steps": 5000000}
+[16/1440] train balance-cfc-dense-h12-s5-f2cd7ea041
+{"run_id": "balance-cfc-dense-h12-s5-f2cd7ea041", "status": "complete", "steps": 5000000}
+[17/1440] train balance-cfc-dense-h12-s6-0c3ebbb26f
+{"run_id": "balance-cfc-dense-h12-s6-0c3ebbb26f", "status": "complete", "steps": 5000000}
+[18/1440] train balance-cfc-dense-h12-s7-b72646554e
+{"run_id": "balance-cfc-dense-h12-s7-b72646554e", "status": "complete", "steps": 5000000}
+[19/1440] train balance-cfc-dense-h12-s8-739ebe3b17
+{"run_id": "balance-cfc-dense-h12-s8-739ebe3b17", "status": "complete", "steps": 5000000}
+[20/1440] train balance-cfc-dense-h12-s9-c8a8ae8a66
+{"run_id": "balance-cfc-dense-h12-s9-c8a8ae8a66", "status": "complete", "steps": 5000000}
+[21/1440] train balance-cfc-dense-h16-s0-5399036b92
+{"run_id": "balance-cfc-dense-h16-s0-5399036b92", "status": "complete", "steps": 5000000}
+[22/1440] train balance-cfc-dense-h16-s1-f979f01d8d
+{"run_id": "balance-cfc-dense-h16-s1-f979f01d8d", "status": "complete", "steps": 5000000}
+[23/1440] train balance-cfc-dense-h16-s2-d80f3190bc
+{"run_id": "balance-cfc-dense-h16-s2-d80f3190bc", "status": "complete", "steps": 5000000}
+[24/1440] train balance-cfc-dense-h16-s3-e17f348cdb
+{"run_id": "balance-cfc-dense-h16-s3-e17f348cdb", "status": "complete", "steps": 5000000}
+[25/1440] train balance-cfc-dense-h16-s4-88c6fa17a5
+{"run_id": "balance-cfc-dense-h16-s4-88c6fa17a5", "status": "complete", "steps": 5000000}
+[26/1440] train balance-cfc-dense-h16-s5-06c8fd862c
+{"run_id": "balance-cfc-dense-h16-s5-06c8fd862c", "status": "complete", "steps": 5000000}
+[27/1440] train balance-cfc-dense-h16-s6-f1d5b9f0fb
+{"run_id": "balance-cfc-dense-h16-s6-f1d5b9f0fb", "status": "complete", "steps": 5000000}
+[28/1440] train balance-cfc-dense-h16-s7-14a888ff00
+{"run_id": "balance-cfc-dense-h16-s7-14a888ff00", "status": "complete", "steps": 5000000}
+[29/1440] train balance-cfc-dense-h16-s8-1c879bca77
+{"run_id": "balance-cfc-dense-h16-s8-1c879bca77", "status": "complete", "steps": 5000000}
+[30/1440] train balance-cfc-dense-h16-s9-09ef5136d3
+{"run_id": "balance-cfc-dense-h16-s9-09ef5136d3", "status": "complete", "steps": 5000000}
+[31/1440] train balance-cfc-dense-h24-s0-27fc01df01
+{"run_id": "balance-cfc-dense-h24-s0-27fc01df01", "status": "complete", "steps": 5000000}
+[32/1440] train balance-cfc-dense-h24-s1-8005e41371
+{"run_id": "balance-cfc-dense-h24-s1-8005e41371", "status": "complete", "steps": 5000000}
+[33/1440] train balance-cfc-dense-h24-s2-587cb4c068
+{"run_id": "balance-cfc-dense-h24-s2-587cb4c068", "status": "complete", "steps": 5000000}
+[34/1440] train balance-cfc-dense-h24-s3-e09da7ce9e
+{"run_id": "balance-cfc-dense-h24-s3-e09da7ce9e", "status": "complete", "steps": 5000000}
+[35/1440] train balance-cfc-dense-h24-s4-ff1f39e4d9
+{"run_id": "balance-cfc-dense-h24-s4-ff1f39e4d9", "status": "complete", "steps": 5000000}
+[36/1440] train balance-cfc-dense-h24-s5-7a17d11db9
+{"run_id": "balance-cfc-dense-h24-s5-7a17d11db9", "status": "complete", "steps": 5000000}
+[37/1440] train balance-cfc-dense-h24-s6-9369adc6a1
+{"run_id": "balance-cfc-dense-h24-s6-9369adc6a1", "status": "complete", "steps": 5000000}
+[38/1440] train balance-cfc-dense-h24-s7-02c6ad1188
+{"run_id": "balance-cfc-dense-h24-s7-02c6ad1188", "status": "complete", "steps": 5000000}
+[39/1440] train balance-cfc-dense-h24-s8-e3a8e9ed4c
+{"run_id": "balance-cfc-dense-h24-s8-e3a8e9ed4c", "status": "complete", "steps": 5000000}
+[40/1440] train balance-cfc-dense-h24-s9-defd9de749
+{"run_id": "balance-cfc-dense-h24-s9-defd9de749", "status": "complete", "steps": 5000000}
+[41/1440] train balance-cfc-dense-h32-s0-2892bd38e6
+{"run_id": "balance-cfc-dense-h32-s0-2892bd38e6", "status": "complete", "steps": 5000000}
+[42/1440] train balance-cfc-dense-h32-s1-fd276fdad2
+{"run_id": "balance-cfc-dense-h32-s1-fd276fdad2", "status": "complete", "steps": 5000000}
+[43/1440] train balance-cfc-dense-h32-s2-09a5e35150
+{"run_id": "balance-cfc-dense-h32-s2-09a5e35150", "status": "complete", "steps": 5000000}
+[44/1440] train balance-cfc-dense-h32-s3-bd344dfe9b
+{"run_id": "balance-cfc-dense-h32-s3-bd344dfe9b", "status": "complete", "steps": 5000000}
+[45/1440] train balance-cfc-dense-h32-s4-3d35fa9400
+{"run_id": "balance-cfc-dense-h32-s4-3d35fa9400", "status": "complete", "steps": 5000000}
+[46/1440] train balance-cfc-dense-h32-s5-18a57b9c26
+{"run_id": "balance-cfc-dense-h32-s5-18a57b9c26", "status": "complete", "steps": 5000000}
+[47/1440] train balance-cfc-dense-h32-s6-124cd295a0
+{"run_id": "balance-cfc-dense-h32-s6-124cd295a0", "status": "complete", "steps": 5000000}
+[48/1440] train balance-cfc-dense-h32-s7-ceb3981052
+{"run_id": "balance-cfc-dense-h32-s7-ceb3981052", "status": "complete", "steps": 5000000}
+[49/1440] train balance-cfc-dense-h32-s8-6c79080da9
+{"run_id": "balance-cfc-dense-h32-s8-6c79080da9", "status": "complete", "steps": 5000000}
+[50/1440] train balance-cfc-dense-h32-s9-32e2123d75
+{"run_id": "balance-cfc-dense-h32-s9-32e2123d75", "status": "complete", "steps": 5000000}
+[51/1440] train balance-cfc-dense-h64-s0-b8e685ad51
+{"run_id": "balance-cfc-dense-h64-s0-b8e685ad51", "status": "complete", "steps": 5000000}
+[52/1440] train balance-cfc-dense-h64-s1-4d9f89d56c
+{"run_id": "balance-cfc-dense-h64-s1-4d9f89d56c", "status": "complete", "steps": 5000000}
+[53/1440] train balance-cfc-dense-h64-s2-df553c4f97
+{"run_id": "balance-cfc-dense-h64-s2-df553c4f97", "status": "complete", "steps": 5000000}
+[54/1440] train balance-cfc-dense-h64-s3-41140fa978
+{"run_id": "balance-cfc-dense-h64-s3-41140fa978", "status": "complete", "steps": 5000000}
+[55/1440] train balance-cfc-dense-h64-s4-19ded8e48a
+{"run_id": "balance-cfc-dense-h64-s4-19ded8e48a", "status": "complete", "steps": 5000000}
+[56/1440] train balance-cfc-dense-h64-s5-831a3e9e2e
+{"run_id": "balance-cfc-dense-h64-s5-831a3e9e2e", "status": "complete", "steps": 5000000}
+[57/1440] train balance-cfc-dense-h64-s6-cfef29601a
+{"run_id": "balance-cfc-dense-h64-s6-cfef29601a", "status": "complete", "steps": 5000000}
+[58/1440] train balance-cfc-dense-h64-s7-10501a0a5a
+{"run_id": "balance-cfc-dense-h64-s7-10501a0a5a", "status": "complete", "steps": 5000000}
+[59/1440] train balance-cfc-dense-h64-s8-40b1e48011
+{"run_id": "balance-cfc-dense-h64-s8-40b1e48011", "status": "complete", "steps": 5000000}
+[60/1440] train balance-cfc-dense-h64-s9-15d563564c
+{"run_id": "balance-cfc-dense-h64-s9-15d563564c", "status": "complete", "steps": 5000000}
+[61/1440] train balance-cfc-ncp-h8-s0-d616174c1f
+{"run_id": "balance-cfc-ncp-h8-s0-d616174c1f", "status": "complete", "steps": 5000000}
+[62/1440] train balance-cfc-ncp-h8-s1-bffa63973c
+{"run_id": "balance-cfc-ncp-h8-s1-bffa63973c", "status": "complete", "steps": 5000000}
+[63/1440] train balance-cfc-ncp-h8-s2-34feca7e57
+{"run_id": "balance-cfc-ncp-h8-s2-34feca7e57", "status": "complete", "steps": 5000000}
+[64/1440] train balance-cfc-ncp-h8-s3-a620a7d461
+{"run_id": "balance-cfc-ncp-h8-s3-a620a7d461", "status": "complete", "steps": 5000000}
+[65/1440] train balance-cfc-ncp-h8-s4-37c0263ecc
+{"run_id": "balance-cfc-ncp-h8-s4-37c0263ecc", "status": "complete", "steps": 5000000}
+[66/1440] train balance-cfc-ncp-h8-s5-ed7b7c15d0
+{"run_id": "balance-cfc-ncp-h8-s5-ed7b7c15d0", "status": "complete", "steps": 5000000}
+[67/1440] train balance-cfc-ncp-h8-s6-5e1d7037b8
+{"run_id": "balance-cfc-ncp-h8-s6-5e1d7037b8", "status": "complete", "steps": 5000000}
+[68/1440] train balance-cfc-ncp-h8-s7-366b7a552e
+{"run_id": "balance-cfc-ncp-h8-s7-366b7a552e", "status": "complete", "steps": 5000000}
+[69/1440] train balance-cfc-ncp-h8-s8-83609e4869
+{"run_id": "balance-cfc-ncp-h8-s8-83609e4869", "status": "complete", "steps": 5000000}
+[70/1440] train balance-cfc-ncp-h8-s9-bffdfe39a6
+{"run_id": "balance-cfc-ncp-h8-s9-bffdfe39a6", "status": "complete", "steps": 5000000}
+[71/1440] train balance-cfc-ncp-h12-s0-6390dc5364
+{"run_id": "balance-cfc-ncp-h12-s0-6390dc5364", "status": "complete", "steps": 5000000}
+[72/1440] train balance-cfc-ncp-h12-s1-37d916cee3
+{"run_id": "balance-cfc-ncp-h12-s1-37d916cee3", "status": "complete", "steps": 5000000}
+[73/1440] train balance-cfc-ncp-h12-s2-d74abde0a1
+{"run_id": "balance-cfc-ncp-h12-s2-d74abde0a1", "status": "complete", "steps": 5000000}
+[74/1440] train balance-cfc-ncp-h12-s3-9a00351b09
+{"run_id": "balance-cfc-ncp-h12-s3-9a00351b09", "status": "complete", "steps": 5000000}
+[75/1440] train balance-cfc-ncp-h12-s4-f8105ffaa9
+{"run_id": "balance-cfc-ncp-h12-s4-f8105ffaa9", "status": "complete", "steps": 5000000}
+[76/1440] train balance-cfc-ncp-h12-s5-e474509210
+{"run_id": "balance-cfc-ncp-h12-s5-e474509210", "status": "complete", "steps": 5000000}
+[77/1440] train balance-cfc-ncp-h12-s6-fe753bf74d
+{"run_id": "balance-cfc-ncp-h12-s6-fe753bf74d", "status": "complete", "steps": 5000000}
+[78/1440] train balance-cfc-ncp-h12-s7-83a85ca23c
+{"run_id": "balance-cfc-ncp-h12-s7-83a85ca23c", "status": "complete", "steps": 5000000}
+[79/1440] train balance-cfc-ncp-h12-s8-d219305c81
+{"run_id": "balance-cfc-ncp-h12-s8-d219305c81", "status": "complete", "steps": 5000000}
+[80/1440] train balance-cfc-ncp-h12-s9-055c838f66
+{"run_id": "balance-cfc-ncp-h12-s9-055c838f66", "status": "complete", "steps": 5000000}
+[81/1440] train balance-cfc-ncp-h16-s0-3f661e6483
+{"run_id": "balance-cfc-ncp-h16-s0-3f661e6483", "status": "complete", "steps": 5000000}
+[82/1440] train balance-cfc-ncp-h16-s1-902063bff6
+{"run_id": "balance-cfc-ncp-h16-s1-902063bff6", "status": "complete", "steps": 5000000}
+[83/1440] train balance-cfc-ncp-h16-s2-acfd822a54
+{"run_id": "balance-cfc-ncp-h16-s2-acfd822a54", "status": "complete", "steps": 5000000}
+[84/1440] train balance-cfc-ncp-h16-s3-5ff0629552
+{"run_id": "balance-cfc-ncp-h16-s3-5ff0629552", "status": "complete", "steps": 5000000}
+[85/1440] train balance-cfc-ncp-h16-s4-5b5629e708
+{"run_id": "balance-cfc-ncp-h16-s4-5b5629e708", "status": "complete", "steps": 5000000}
+[86/1440] train balance-cfc-ncp-h16-s5-33a4a72db0
+{"run_id": "balance-cfc-ncp-h16-s5-33a4a72db0", "status": "complete", "steps": 5000000}
+[87/1440] train balance-cfc-ncp-h16-s6-65788d2b7e
+{"run_id": "balance-cfc-ncp-h16-s6-65788d2b7e", "status": "complete", "steps": 5000000}
+[88/1440] train balance-cfc-ncp-h16-s7-ac9717e312
+{"run_id": "balance-cfc-ncp-h16-s7-ac9717e312", "status": "complete", "steps": 5000000}
+[89/1440] train balance-cfc-ncp-h16-s8-aa2f16eb03
+{"run_id": "balance-cfc-ncp-h16-s8-aa2f16eb03", "status": "complete", "steps": 5000000}
+[90/1440] train balance-cfc-ncp-h16-s9-977573f887
+{"run_id": "balance-cfc-ncp-h16-s9-977573f887", "status": "complete", "steps": 5000000}
+[91/1440] train balance-cfc-ncp-h24-s0-052249132a
+{"run_id": "balance-cfc-ncp-h24-s0-052249132a", "status": "complete", "steps": 5000000}
+[92/1440] train balance-cfc-ncp-h24-s1-c111a94e2a
+{"run_id": "balance-cfc-ncp-h24-s1-c111a94e2a", "status": "complete", "steps": 5000000}
+[93/1440] train balance-cfc-ncp-h24-s2-ae5062b02f
+{"run_id": "balance-cfc-ncp-h24-s2-ae5062b02f", "status": "complete", "steps": 5000000}
+[94/1440] train balance-cfc-ncp-h24-s3-aa2fc5cdc4
+{"run_id": "balance-cfc-ncp-h24-s3-aa2fc5cdc4", "status": "complete", "steps": 5000000}
+[95/1440] train balance-cfc-ncp-h24-s4-5a82dcb951
+{"run_id": "balance-cfc-ncp-h24-s4-5a82dcb951", "status": "complete", "steps": 5000000}
+[96/1440] train balance-cfc-ncp-h24-s5-127055a2e2
+{"run_id": "balance-cfc-ncp-h24-s5-127055a2e2", "status": "complete", "steps": 5000000}
+[97/1440] train balance-cfc-ncp-h24-s6-c8bc713f50
+{"run_id": "balance-cfc-ncp-h24-s6-c8bc713f50", "status": "complete", "steps": 5000000}
+[98/1440] train balance-cfc-ncp-h24-s7-664006b127
+{"run_id": "balance-cfc-ncp-h24-s7-664006b127", "status": "complete", "steps": 5000000}
+[99/1440] train balance-cfc-ncp-h24-s8-58a2361e3d
+{"run_id": "balance-cfc-ncp-h24-s8-58a2361e3d", "status": "complete", "steps": 5000000}
+[100/1440] train balance-cfc-ncp-h24-s9-cb733e1096
+{"run_id": "balance-cfc-ncp-h24-s9-cb733e1096", "status": "complete", "steps": 5000000}
+[101/1440] train balance-cfc-ncp-h32-s0-a9e3eaff1c
+{"run_id": "balance-cfc-ncp-h32-s0-a9e3eaff1c", "status": "complete", "steps": 5000000}
+[102/1440] train balance-cfc-ncp-h32-s1-d886ea31e4
+{"run_id": "balance-cfc-ncp-h32-s1-d886ea31e4", "status": "complete", "steps": 5000000}
+[103/1440] train balance-cfc-ncp-h32-s2-681da5f8c9
+{"run_id": "balance-cfc-ncp-h32-s2-681da5f8c9", "status": "complete", "steps": 5000000}
+[104/1440] train balance-cfc-ncp-h32-s3-9e7f10da99
+{"run_id": "balance-cfc-ncp-h32-s3-9e7f10da99", "status": "complete", "steps": 5000000}
+[105/1440] train balance-cfc-ncp-h32-s4-3327856e60
+{"run_id": "balance-cfc-ncp-h32-s4-3327856e60", "status": "complete", "steps": 5000000}
+[106/1440] train balance-cfc-ncp-h32-s5-6076c04721
+{"run_id": "balance-cfc-ncp-h32-s5-6076c04721", "status": "complete", "steps": 5000000}
+[107/1440] train balance-cfc-ncp-h32-s6-27d3601d27
+{"run_id": "balance-cfc-ncp-h32-s6-27d3601d27", "status": "complete", "steps": 5000000}
+[108/1440] train balance-cfc-ncp-h32-s7-839f317cfb
+{"run_id": "balance-cfc-ncp-h32-s7-839f317cfb", "status": "complete", "steps": 5000000}
+[109/1440] train balance-cfc-ncp-h32-s8-7a756d4e3e
+{"run_id": "balance-cfc-ncp-h32-s8-7a756d4e3e", "status": "complete", "steps": 5000000}
+[110/1440] train balance-cfc-ncp-h32-s9-c88a00e6e5
+{"run_id": "balance-cfc-ncp-h32-s9-c88a00e6e5", "status": "complete", "steps": 5000000}
+[111/1440] train balance-cfc-ncp-h64-s0-c498dea663
+{"run_id": "balance-cfc-ncp-h64-s0-c498dea663", "status": "complete", "steps": 5000000}
+[112/1440] train balance-cfc-ncp-h64-s1-b321439a9a
+{"run_id": "balance-cfc-ncp-h64-s1-b321439a9a", "status": "complete", "steps": 5000000}
+[113/1440] train balance-cfc-ncp-h64-s2-2a51331ae4
+{"run_id": "balance-cfc-ncp-h64-s2-2a51331ae4", "status": "complete", "steps": 5000000}
+[114/1440] train balance-cfc-ncp-h64-s3-c0b2c98a87
+{"run_id": "balance-cfc-ncp-h64-s3-c0b2c98a87", "status": "complete", "steps": 5000000}
+[115/1440] train balance-cfc-ncp-h64-s4-c7042bb811
+{"run_id": "balance-cfc-ncp-h64-s4-c7042bb811", "status": "complete", "steps": 5000000}
+[116/1440] train balance-cfc-ncp-h64-s5-193f12bcc8
+{"run_id": "balance-cfc-ncp-h64-s5-193f12bcc8", "status": "complete", "steps": 5000000}
+[117/1440] train balance-cfc-ncp-h64-s6-0e7836486b
+{"run_id": "balance-cfc-ncp-h64-s6-0e7836486b", "status": "complete", "steps": 5000000}
+[118/1440] train balance-cfc-ncp-h64-s7-7a03d57b9f
+{"run_id": "balance-cfc-ncp-h64-s7-7a03d57b9f", "status": "complete", "steps": 5000000}
+[119/1440] train balance-cfc-ncp-h64-s8-bcac2b49de
+{"run_id": "balance-cfc-ncp-h64-s8-bcac2b49de", "status": "complete", "steps": 5000000}
+[120/1440] train balance-cfc-ncp-h64-s9-333d18e93a
+{"run_id": "balance-cfc-ncp-h64-s9-333d18e93a", "status": "complete", "steps": 5000000}
+[121/1440] train balance-ltc-dense-h8-s0-eafa4e223c
+{"run_id": "balance-ltc-dense-h8-s0-eafa4e223c", "status": "complete", "steps": 5000000}
+[122/1440] train balance-ltc-dense-h8-s1-c00f0efacb
+{"run_id": "balance-ltc-dense-h8-s1-c00f0efacb", "status": "complete", "steps": 5000000}
+[123/1440] train balance-ltc-dense-h8-s2-cd4e9fe392
+{"run_id": "balance-ltc-dense-h8-s2-cd4e9fe392", "status": "complete", "steps": 5000000}
+[124/1440] train balance-ltc-dense-h8-s3-945e3dd2dd
+{"run_id": "balance-ltc-dense-h8-s3-945e3dd2dd", "status": "complete", "steps": 5000000}
+[125/1440] train balance-ltc-dense-h8-s4-912578f4f9
+{"run_id": "balance-ltc-dense-h8-s4-912578f4f9", "status": "complete", "steps": 5000000}
+[126/1440] train balance-ltc-dense-h8-s5-28fd60f4ed
+{"run_id": "balance-ltc-dense-h8-s5-28fd60f4ed", "status": "complete", "steps": 5000000}
+[127/1440] train balance-ltc-dense-h8-s6-e05e4573be
+{"run_id": "balance-ltc-dense-h8-s6-e05e4573be", "status": "complete", "steps": 5000000}
+[128/1440] train balance-ltc-dense-h8-s7-cc2c73a69b
+{"run_id": "balance-ltc-dense-h8-s7-cc2c73a69b", "status": "complete", "steps": 5000000}
+[129/1440] train balance-ltc-dense-h8-s8-883436c280
+{"run_id": "balance-ltc-dense-h8-s8-883436c280", "status": "complete", "steps": 5000000}
+[130/1440] train balance-ltc-dense-h8-s9-7b0984bf38
+{"run_id": "balance-ltc-dense-h8-s9-7b0984bf38", "status": "complete", "steps": 5000000}
+[131/1440] train balance-ltc-dense-h12-s0-5f448db316
+{"run_id": "balance-ltc-dense-h12-s0-5f448db316", "status": "complete", "steps": 5000000}
+[132/1440] train balance-ltc-dense-h12-s1-ee61a051fe
+{"run_id": "balance-ltc-dense-h12-s1-ee61a051fe", "status": "complete", "steps": 5000000}
+[133/1440] train balance-ltc-dense-h12-s2-2397b86102
+{"run_id": "balance-ltc-dense-h12-s2-2397b86102", "status": "complete", "steps": 5000000}
+[134/1440] train balance-ltc-dense-h12-s3-0e29883973
+{"run_id": "balance-ltc-dense-h12-s3-0e29883973", "status": "complete", "steps": 5000000}
+[135/1440] train balance-ltc-dense-h12-s4-e9c21f0a69
+{"run_id": "balance-ltc-dense-h12-s4-e9c21f0a69", "status": "complete", "steps": 5000000}
+[136/1440] train balance-ltc-dense-h12-s5-fd067a4a2e
+{"run_id": "balance-ltc-dense-h12-s5-fd067a4a2e", "status": "complete", "steps": 5000000}
+[137/1440] train balance-ltc-dense-h12-s6-bb24b56359
+{"run_id": "balance-ltc-dense-h12-s6-bb24b56359", "status": "complete", "steps": 5000000}
+[138/1440] train balance-ltc-dense-h12-s7-3f4b15667a
+{"run_id": "balance-ltc-dense-h12-s7-3f4b15667a", "status": "complete", "steps": 5000000}
+[139/1440] train balance-ltc-dense-h12-s8-836b379b40
+{"run_id": "balance-ltc-dense-h12-s8-836b379b40", "status": "complete", "steps": 5000000}
+[140/1440] train balance-ltc-dense-h12-s9-8c48363cb6
+{"run_id": "balance-ltc-dense-h12-s9-8c48363cb6", "status": "complete", "steps": 5000000}
+[141/1440] train balance-ltc-dense-h16-s0-71b0e41a10
+{"run_id": "balance-ltc-dense-h16-s0-71b0e41a10", "status": "complete", "steps": 5000000}
+[142/1440] train balance-ltc-dense-h16-s1-0b40b6efc9
+{"run_id": "balance-ltc-dense-h16-s1-0b40b6efc9", "status": "complete", "steps": 5000000}
+[143/1440] train balance-ltc-dense-h16-s2-a26fc3b4ae
+{"run_id": "balance-ltc-dense-h16-s2-a26fc3b4ae", "status": "complete", "steps": 5000000}
+[144/1440] train balance-ltc-dense-h16-s3-c61dbc74f2
+{"run_id": "balance-ltc-dense-h16-s3-c61dbc74f2", "status": "complete", "steps": 5000000}
+[145/1440] train balance-ltc-dense-h16-s4-0d5262c17c
+{"run_id": "balance-ltc-dense-h16-s4-0d5262c17c", "status": "complete", "steps": 5000000}
+[146/1440] train balance-ltc-dense-h16-s5-f0d8130793
+{"run_id": "balance-ltc-dense-h16-s5-f0d8130793", "status": "complete", "steps": 5000000}
+[147/1440] train balance-ltc-dense-h16-s6-591bb07e76
+{"run_id": "balance-ltc-dense-h16-s6-591bb07e76", "status": "complete", "steps": 5000000}
+[148/1440] train balance-ltc-dense-h16-s7-02a4e53724
+{"run_id": "balance-ltc-dense-h16-s7-02a4e53724", "status": "complete", "steps": 5000000}
+[149/1440] train balance-ltc-dense-h16-s8-572296b4a5
+{"run_id": "balance-ltc-dense-h16-s8-572296b4a5", "status": "complete", "steps": 5000000}
+[150/1440] train balance-ltc-dense-h16-s9-75bc830a97
+{"run_id": "balance-ltc-dense-h16-s9-75bc830a97", "status": "complete", "steps": 5000000}
+[151/1440] train balance-ltc-dense-h24-s0-4ef3ab9509
+{"run_id": "balance-ltc-dense-h24-s0-4ef3ab9509", "status": "complete", "steps": 5000000}
+[152/1440] train balance-ltc-dense-h24-s1-3db57e6d51
+{"run_id": "balance-ltc-dense-h24-s1-3db57e6d51", "status": "complete", "steps": 5000000}
+[153/1440] train balance-ltc-dense-h24-s2-a7c9428882
+{"run_id": "balance-ltc-dense-h24-s2-a7c9428882", "status": "complete", "steps": 5000000}
+[154/1440] train balance-ltc-dense-h24-s3-f46e68d0d0
+{"run_id": "balance-ltc-dense-h24-s3-f46e68d0d0", "status": "complete", "steps": 5000000}
+[155/1440] train balance-ltc-dense-h24-s4-301166a364
+{"run_id": "balance-ltc-dense-h24-s4-301166a364", "status": "complete", "steps": 5000000}
+[156/1440] train balance-ltc-dense-h24-s5-56834d5610
+{"run_id": "balance-ltc-dense-h24-s5-56834d5610", "status": "complete", "steps": 5000000}
+[157/1440] train balance-ltc-dense-h24-s6-c214f88b80
+{"run_id": "balance-ltc-dense-h24-s6-c214f88b80", "status": "complete", "steps": 5000000}
+[158/1440] train balance-ltc-dense-h24-s7-89d4611b9e
+{"run_id": "balance-ltc-dense-h24-s7-89d4611b9e", "status": "complete", "steps": 5000000}
+[159/1440] train balance-ltc-dense-h24-s8-7fa70dafbf
+{"run_id": "balance-ltc-dense-h24-s8-7fa70dafbf", "status": "complete", "steps": 5000000}
+[160/1440] train balance-ltc-dense-h24-s9-33ea46bc56
+{"run_id": "balance-ltc-dense-h24-s9-33ea46bc56", "status": "complete", "steps": 5000000}
+[161/1440] train balance-ltc-dense-h32-s0-37e4e9523b
+{"run_id": "balance-ltc-dense-h32-s0-37e4e9523b", "status": "complete", "steps": 5000000}
+[162/1440] train balance-ltc-dense-h32-s1-476c9e72cf
+{"run_id": "balance-ltc-dense-h32-s1-476c9e72cf", "status": "complete", "steps": 5000000}
+[163/1440] train balance-ltc-dense-h32-s2-9844889977
+{"run_id": "balance-ltc-dense-h32-s2-9844889977", "status": "complete", "steps": 5000000}
+[164/1440] train balance-ltc-dense-h32-s3-58d5d4fc9e
+{"run_id": "balance-ltc-dense-h32-s3-58d5d4fc9e", "status": "complete", "steps": 5000000}
+[165/1440] train balance-ltc-dense-h32-s4-b19d2f8667
+{"run_id": "balance-ltc-dense-h32-s4-b19d2f8667", "status": "complete", "steps": 5000000}
+[166/1440] train balance-ltc-dense-h32-s5-e948829ed5
+{"run_id": "balance-ltc-dense-h32-s5-e948829ed5", "status": "complete", "steps": 5000000}
+[167/1440] train balance-ltc-dense-h32-s6-6145c1b04c
+{"run_id": "balance-ltc-dense-h32-s6-6145c1b04c", "status": "complete", "steps": 5000000}
+[168/1440] train balance-ltc-dense-h32-s7-6eee8542e0
+{"run_id": "balance-ltc-dense-h32-s7-6eee8542e0", "status": "complete", "steps": 5000000}
+[169/1440] train balance-ltc-dense-h32-s8-8ea0dc2653
+{"run_id": "balance-ltc-dense-h32-s8-8ea0dc2653", "status": "complete", "steps": 5000000}
+[170/1440] train balance-ltc-dense-h32-s9-9b80060d86
+{"run_id": "balance-ltc-dense-h32-s9-9b80060d86", "status": "complete", "steps": 5000000}
+[171/1440] train balance-ltc-dense-h64-s0-e277bf20cb
+{"run_id": "balance-ltc-dense-h64-s0-e277bf20cb", "status": "complete", "steps": 5000000}
+[172/1440] train balance-ltc-dense-h64-s1-8c6a5f1426
+{"run_id": "balance-ltc-dense-h64-s1-8c6a5f1426", "status": "complete", "steps": 5000000}
+[173/1440] train balance-ltc-dense-h64-s2-9c73fcee10
+{"run_id": "balance-ltc-dense-h64-s2-9c73fcee10", "status": "complete", "steps": 5000000}
+[174/1440] train balance-ltc-dense-h64-s3-6eee44186f
+{"run_id": "balance-ltc-dense-h64-s3-6eee44186f", "status": "complete", "steps": 5000000}
+[175/1440] train balance-ltc-dense-h64-s4-425f2132ab
+{"run_id": "balance-ltc-dense-h64-s4-425f2132ab", "status": "complete", "steps": 5000000}
+[176/1440] train balance-ltc-dense-h64-s5-c1cf95f2b3
+{"run_id": "balance-ltc-dense-h64-s5-c1cf95f2b3", "status": "complete", "steps": 5000000}
+[177/1440] train balance-ltc-dense-h64-s6-d6bef1fe6c
+{"run_id": "balance-ltc-dense-h64-s6-d6bef1fe6c", "status": "complete", "steps": 5000000}
+[178/1440] train balance-ltc-dense-h64-s7-fe99d80f13
+{"run_id": "balance-ltc-dense-h64-s7-fe99d80f13", "status": "complete", "steps": 5000000}
+[179/1440] train balance-ltc-dense-h64-s8-00de919583
+{"run_id": "balance-ltc-dense-h64-s8-00de919583", "status": "complete", "steps": 5000000}
+[180/1440] train balance-ltc-dense-h64-s9-4e7c46da25
+{"run_id": "balance-ltc-dense-h64-s9-4e7c46da25", "status": "complete", "steps": 5000000}
+[181/1440] train balance-ltc-ncp-h8-s0-8bd2062814
+{"run_id": "balance-ltc-ncp-h8-s0-8bd2062814", "status": "complete", "steps": 5000000}
+[182/1440] train balance-ltc-ncp-h8-s1-a4a4058021
+{"run_id": "balance-ltc-ncp-h8-s1-a4a4058021", "status": "complete", "steps": 5000000}
+[183/1440] train balance-ltc-ncp-h8-s2-2f2274c917
+{"run_id": "balance-ltc-ncp-h8-s2-2f2274c917", "status": "complete", "steps": 5000000}
+[184/1440] train balance-ltc-ncp-h8-s3-530297391d
+{"run_id": "balance-ltc-ncp-h8-s3-530297391d", "status": "complete", "steps": 5000000}
+[185/1440] train balance-ltc-ncp-h8-s4-32c27d201e
+{"run_id": "balance-ltc-ncp-h8-s4-32c27d201e", "status": "complete", "steps": 5000000}
+[186/1440] train balance-ltc-ncp-h8-s5-d21e7894af
+{"run_id": "balance-ltc-ncp-h8-s5-d21e7894af", "status": "complete", "steps": 5000000}
+[187/1440] train balance-ltc-ncp-h8-s6-5ad94c61e7
+{"run_id": "balance-ltc-ncp-h8-s6-5ad94c61e7", "status": "complete", "steps": 5000000}
+[188/1440] train balance-ltc-ncp-h8-s7-ffb9b238c1
+{"run_id": "balance-ltc-ncp-h8-s7-ffb9b238c1", "status": "complete", "steps": 5000000}
+[189/1440] train balance-ltc-ncp-h8-s8-240ec41e2c
+{"run_id": "balance-ltc-ncp-h8-s8-240ec41e2c", "status": "complete", "steps": 5000000}
+[190/1440] train balance-ltc-ncp-h8-s9-53c93a0ec1
+{"run_id": "balance-ltc-ncp-h8-s9-53c93a0ec1", "status": "complete", "steps": 5000000}
+[191/1440] train balance-ltc-ncp-h12-s0-c44ca25946
+{"run_id": "balance-ltc-ncp-h12-s0-c44ca25946", "status": "complete", "steps": 5000000}
+[192/1440] train balance-ltc-ncp-h12-s1-58802104e6
+{"run_id": "balance-ltc-ncp-h12-s1-58802104e6", "status": "complete", "steps": 5000000}
+[193/1440] train balance-ltc-ncp-h12-s2-15d0828fe9
+{"run_id": "balance-ltc-ncp-h12-s2-15d0828fe9", "status": "complete", "steps": 5000000}
+[194/1440] train balance-ltc-ncp-h12-s3-de076824b9
+{"run_id": "balance-ltc-ncp-h12-s3-de076824b9", "status": "complete", "steps": 5000000}
+[195/1440] train balance-ltc-ncp-h12-s4-3ff667978a
+{"run_id": "balance-ltc-ncp-h12-s4-3ff667978a", "status": "complete", "steps": 5000000}
+[196/1440] train balance-ltc-ncp-h12-s5-fcc76ed23a
+{"run_id": "balance-ltc-ncp-h12-s5-fcc76ed23a", "status": "complete", "steps": 5000000}
+[197/1440] train balance-ltc-ncp-h12-s6-f34374931c
+{"run_id": "balance-ltc-ncp-h12-s6-f34374931c", "status": "complete", "steps": 5000000}
+[198/1440] train balance-ltc-ncp-h12-s7-67decfab71
+{"run_id": "balance-ltc-ncp-h12-s7-67decfab71", "status": "complete", "steps": 5000000}
+[199/1440] train balance-ltc-ncp-h12-s8-e129ed9e90
+{"run_id": "balance-ltc-ncp-h12-s8-e129ed9e90", "status": "complete", "steps": 5000000}
+[200/1440] train balance-ltc-ncp-h12-s9-2e5aac2e9a
+{"run_id": "balance-ltc-ncp-h12-s9-2e5aac2e9a", "status": "complete", "steps": 5000000}
+[201/1440] train balance-ltc-ncp-h16-s0-297405dc1b
+{"run_id": "balance-ltc-ncp-h16-s0-297405dc1b", "status": "complete", "steps": 5000000}
+[202/1440] train balance-ltc-ncp-h16-s1-806a6dd155
+{"run_id": "balance-ltc-ncp-h16-s1-806a6dd155", "status": "complete", "steps": 5000000}
+[203/1440] train balance-ltc-ncp-h16-s2-e8083b4859
+{"run_id": "balance-ltc-ncp-h16-s2-e8083b4859", "status": "complete", "steps": 5000000}
+[204/1440] train balance-ltc-ncp-h16-s3-ab55766260
+{"run_id": "balance-ltc-ncp-h16-s3-ab55766260", "status": "complete", "steps": 5000000}
+[205/1440] train balance-ltc-ncp-h16-s4-2506caf162
+{"run_id": "balance-ltc-ncp-h16-s4-2506caf162", "status": "complete", "steps": 5000000}
+[206/1440] train balance-ltc-ncp-h16-s5-9cda85e2bc
+{"run_id": "balance-ltc-ncp-h16-s5-9cda85e2bc", "status": "complete", "steps": 5000000}
+[207/1440] train balance-ltc-ncp-h16-s6-83f9ded82e
+{"run_id": "balance-ltc-ncp-h16-s6-83f9ded82e", "status": "complete", "steps": 5000000}
+[208/1440] train balance-ltc-ncp-h16-s7-222fb5f0f9
+{"run_id": "balance-ltc-ncp-h16-s7-222fb5f0f9", "status": "complete", "steps": 5000000}
+[209/1440] train balance-ltc-ncp-h16-s8-c48a5c2f1a
+{"run_id": "balance-ltc-ncp-h16-s8-c48a5c2f1a", "status": "complete", "steps": 5000000}
+[210/1440] train balance-ltc-ncp-h16-s9-a335025b5a
+{"run_id": "balance-ltc-ncp-h16-s9-a335025b5a", "status": "complete", "steps": 5000000}
+[211/1440] train balance-ltc-ncp-h24-s0-198ab4f96b
+{"run_id": "balance-ltc-ncp-h24-s0-198ab4f96b", "status": "complete", "steps": 5000000}
+[212/1440] train balance-ltc-ncp-h24-s1-108278f13e
+{"run_id": "balance-ltc-ncp-h24-s1-108278f13e", "status": "complete", "steps": 5000000}
+[213/1440] train balance-ltc-ncp-h24-s2-8c575db974
+{"run_id": "balance-ltc-ncp-h24-s2-8c575db974", "status": "complete", "steps": 5000000}
+[214/1440] train balance-ltc-ncp-h24-s3-862b69dcc4
+{"run_id": "balance-ltc-ncp-h24-s3-862b69dcc4", "status": "complete", "steps": 5000000}
+[215/1440] train balance-ltc-ncp-h24-s4-8b50cb970f
+{"run_id": "balance-ltc-ncp-h24-s4-8b50cb970f", "status": "complete", "steps": 5000000}
+[216/1440] train balance-ltc-ncp-h24-s5-e25e582f64
+{"run_id": "balance-ltc-ncp-h24-s5-e25e582f64", "status": "complete", "steps": 5000000}
+[217/1440] train balance-ltc-ncp-h24-s6-1961b0b946
+{"run_id": "balance-ltc-ncp-h24-s6-1961b0b946", "status": "complete", "steps": 5000000}
+[218/1440] train balance-ltc-ncp-h24-s7-d7865157e0
+{"run_id": "balance-ltc-ncp-h24-s7-d7865157e0", "status": "complete", "steps": 5000000}
+[219/1440] train balance-ltc-ncp-h24-s8-4e7a32e4d2
+{"run_id": "balance-ltc-ncp-h24-s8-4e7a32e4d2", "status": "complete", "steps": 5000000}
+[220/1440] train balance-ltc-ncp-h24-s9-efee5b7a9a
+{"run_id": "balance-ltc-ncp-h24-s9-efee5b7a9a", "status": "complete", "steps": 5000000}
+[221/1440] train balance-ltc-ncp-h32-s0-ce0b3e5904
+{"run_id": "balance-ltc-ncp-h32-s0-ce0b3e5904", "status": "complete", "steps": 5000000}
+[222/1440] train balance-ltc-ncp-h32-s1-faa846b603
+{"run_id": "balance-ltc-ncp-h32-s1-faa846b603", "status": "complete", "steps": 5000000}
+[223/1440] train balance-ltc-ncp-h32-s2-62dfc651c0
+{"run_id": "balance-ltc-ncp-h32-s2-62dfc651c0", "status": "complete", "steps": 5000000}
+[224/1440] train balance-ltc-ncp-h32-s3-9f4a6b4209
+{"run_id": "balance-ltc-ncp-h32-s3-9f4a6b4209", "status": "complete", "steps": 5000000}
+[225/1440] train balance-ltc-ncp-h32-s4-0c035e5cc4
+{"run_id": "balance-ltc-ncp-h32-s4-0c035e5cc4", "status": "complete", "steps": 5000000}
+[226/1440] train balance-ltc-ncp-h32-s5-40e6e2054e
+{"run_id": "balance-ltc-ncp-h32-s5-40e6e2054e", "status": "complete", "steps": 5000000}
+[227/1440] train balance-ltc-ncp-h32-s6-031c343027
+{"run_id": "balance-ltc-ncp-h32-s6-031c343027", "status": "complete", "steps": 5000000}
+[228/1440] train balance-ltc-ncp-h32-s7-581780fc33
+{"run_id": "balance-ltc-ncp-h32-s7-581780fc33", "status": "complete", "steps": 5000000}
+[229/1440] train balance-ltc-ncp-h32-s8-2147b3c1ec
+{"run_id": "balance-ltc-ncp-h32-s8-2147b3c1ec", "status": "complete", "steps": 5000000}
+[230/1440] train balance-ltc-ncp-h32-s9-3155d5eb04
+{"run_id": "balance-ltc-ncp-h32-s9-3155d5eb04", "status": "complete", "steps": 5000000}
+[231/1440] train balance-ltc-ncp-h64-s0-3dbe69390b
+{"run_id": "balance-ltc-ncp-h64-s0-3dbe69390b", "status": "complete", "steps": 5000000}
+[232/1440] train balance-ltc-ncp-h64-s1-3342ca55eb
+{"run_id": "balance-ltc-ncp-h64-s1-3342ca55eb", "status": "complete", "steps": 5000000}
+[233/1440] train balance-ltc-ncp-h64-s2-2bd954cec1
+{"run_id": "balance-ltc-ncp-h64-s2-2bd954cec1", "status": "complete", "steps": 5000000}
+[234/1440] train balance-ltc-ncp-h64-s3-7b9098e7c7
+{"run_id": "balance-ltc-ncp-h64-s3-7b9098e7c7", "status": "complete", "steps": 5000000}
+[235/1440] train balance-ltc-ncp-h64-s4-927015f053
+{"run_id": "balance-ltc-ncp-h64-s4-927015f053", "status": "complete", "steps": 5000000}
+[236/1440] train balance-ltc-ncp-h64-s5-3969d60190
+{"run_id": "balance-ltc-ncp-h64-s5-3969d60190", "status": "complete", "steps": 5000000}
+[237/1440] train balance-ltc-ncp-h64-s6-6e9607b6f8
+{"run_id": "balance-ltc-ncp-h64-s6-6e9607b6f8", "status": "complete", "steps": 5000000}
+[238/1440] train balance-ltc-ncp-h64-s7-a60e016e5b
+{"run_id": "balance-ltc-ncp-h64-s7-a60e016e5b", "status": "complete", "steps": 5000000}
+[239/1440] train balance-ltc-ncp-h64-s8-e32941a860
+{"run_id": "balance-ltc-ncp-h64-s8-e32941a860", "status": "complete", "steps": 5000000}
+[240/1440] train balance-ltc-ncp-h64-s9-24be7e2fb0
+{"run_id": "balance-ltc-ncp-h64-s9-24be7e2fb0", "status": "complete", "steps": 5000000}
+[241/1440] train balance-gru-dense-h8-s0-0774a346d1
+{"run_id": "balance-gru-dense-h8-s0-0774a346d1", "status": "complete", "steps": 5000000}
+[242/1440] train balance-gru-dense-h8-s1-99f760fb99
+{"run_id": "balance-gru-dense-h8-s1-99f760fb99", "status": "complete", "steps": 5000000}
+[243/1440] train balance-gru-dense-h8-s2-19b2d53a7d
+{"run_id": "balance-gru-dense-h8-s2-19b2d53a7d", "status": "complete", "steps": 5000000}
+[244/1440] train balance-gru-dense-h8-s3-1df0dbd4f5
+{"run_id": "balance-gru-dense-h8-s3-1df0dbd4f5", "status": "complete", "steps": 5000000}
+[245/1440] train balance-gru-dense-h8-s4-335fc67018
+{"run_id": "balance-gru-dense-h8-s4-335fc67018", "status": "complete", "steps": 5000000}
+[246/1440] train balance-gru-dense-h8-s5-356340bfb2
+{"run_id": "balance-gru-dense-h8-s5-356340bfb2", "status": "complete", "steps": 5000000}
+[247/1440] train balance-gru-dense-h8-s6-8f1f4cd7d8
+{"run_id": "balance-gru-dense-h8-s6-8f1f4cd7d8", "status": "complete", "steps": 5000000}
+[248/1440] train balance-gru-dense-h8-s7-3af9acf771
+{"run_id": "balance-gru-dense-h8-s7-3af9acf771", "status": "complete", "steps": 5000000}
+[249/1440] train balance-gru-dense-h8-s8-14053e984c
+{"run_id": "balance-gru-dense-h8-s8-14053e984c", "status": "complete", "steps": 5000000}
+[250/1440] train balance-gru-dense-h8-s9-c8e8d7ef66
+{"run_id": "balance-gru-dense-h8-s9-c8e8d7ef66", "status": "complete", "steps": 5000000}
+[251/1440] train balance-gru-dense-h12-s0-5b6119cc36
+{"run_id": "balance-gru-dense-h12-s0-5b6119cc36", "status": "complete", "steps": 5000000}
+[252/1440] train balance-gru-dense-h12-s1-727babd225
+{"run_id": "balance-gru-dense-h12-s1-727babd225", "status": "complete", "steps": 5000000}
+[253/1440] train balance-gru-dense-h12-s2-c74c663225
+{"run_id": "balance-gru-dense-h12-s2-c74c663225", "status": "complete", "steps": 5000000}
+[254/1440] train balance-gru-dense-h12-s3-d5618ef939
+{"run_id": "balance-gru-dense-h12-s3-d5618ef939", "status": "complete", "steps": 5000000}
+[255/1440] train balance-gru-dense-h12-s4-b692423d39
+{"run_id": "balance-gru-dense-h12-s4-b692423d39", "status": "complete", "steps": 5000000}
+[256/1440] train balance-gru-dense-h12-s5-900d76bcf9
+{"run_id": "balance-gru-dense-h12-s5-900d76bcf9", "status": "complete", "steps": 5000000}
+[257/1440] train balance-gru-dense-h12-s6-9a0a45ae46
+{"run_id": "balance-gru-dense-h12-s6-9a0a45ae46", "status": "complete", "steps": 5000000}
+[258/1440] train balance-gru-dense-h12-s7-f2db4b84e7
+{"run_id": "balance-gru-dense-h12-s7-f2db4b84e7", "status": "complete", "steps": 5000000}
+[259/1440] train balance-gru-dense-h12-s8-7f9cb2e504
+{"run_id": "balance-gru-dense-h12-s8-7f9cb2e504", "status": "complete", "steps": 5000000}
+[260/1440] train balance-gru-dense-h12-s9-440d90ec7d
+{"run_id": "balance-gru-dense-h12-s9-440d90ec7d", "status": "complete", "steps": 5000000}
+[261/1440] train balance-gru-dense-h16-s0-8461c561fb
+{"run_id": "balance-gru-dense-h16-s0-8461c561fb", "status": "complete", "steps": 5000000}
+[262/1440] train balance-gru-dense-h16-s1-c7810ba1c2
+{"run_id": "balance-gru-dense-h16-s1-c7810ba1c2", "status": "complete", "steps": 5000000}
+[263/1440] train balance-gru-dense-h16-s2-0af4df9fc4
+{"run_id": "balance-gru-dense-h16-s2-0af4df9fc4", "status": "complete", "steps": 5000000}
+[264/1440] train balance-gru-dense-h16-s3-a776099ebe
+{"run_id": "balance-gru-dense-h16-s3-a776099ebe", "status": "complete", "steps": 5000000}
+[265/1440] train balance-gru-dense-h16-s4-a61f528148
+{"run_id": "balance-gru-dense-h16-s4-a61f528148", "status": "complete", "steps": 5000000}
+[266/1440] train balance-gru-dense-h16-s5-4e93921701
+{"run_id": "balance-gru-dense-h16-s5-4e93921701", "status": "complete", "steps": 5000000}
+[267/1440] train balance-gru-dense-h16-s6-7c70cdeaea
+{"run_id": "balance-gru-dense-h16-s6-7c70cdeaea", "status": "complete", "steps": 5000000}
+[268/1440] train balance-gru-dense-h16-s7-2511dbe564
+{"run_id": "balance-gru-dense-h16-s7-2511dbe564", "status": "complete", "steps": 5000000}
+[269/1440] train balance-gru-dense-h16-s8-5d6a8b040a
+{"run_id": "balance-gru-dense-h16-s8-5d6a8b040a", "status": "complete", "steps": 5000000}
+[270/1440] train balance-gru-dense-h16-s9-335aa0ab5b
+{"run_id": "balance-gru-dense-h16-s9-335aa0ab5b", "status": "complete", "steps": 5000000}
+[271/1440] train balance-gru-dense-h24-s0-349b9c3ccd
+{"run_id": "balance-gru-dense-h24-s0-349b9c3ccd", "status": "complete", "steps": 5000000}
+[272/1440] train balance-gru-dense-h24-s1-a35ab83e17
+{"run_id": "balance-gru-dense-h24-s1-a35ab83e17", "status": "complete", "steps": 5000000}
+[273/1440] train balance-gru-dense-h24-s2-0732137fc3
+{"run_id": "balance-gru-dense-h24-s2-0732137fc3", "status": "complete", "steps": 5000000}
+[274/1440] train balance-gru-dense-h24-s3-9ffc98d84d
+{"run_id": "balance-gru-dense-h24-s3-9ffc98d84d", "status": "complete", "steps": 5000000}
+[275/1440] train balance-gru-dense-h24-s4-275d6dacec
+{"run_id": "balance-gru-dense-h24-s4-275d6dacec", "status": "complete", "steps": 5000000}
+[276/1440] train balance-gru-dense-h24-s5-d2d598b4c9
+{"run_id": "balance-gru-dense-h24-s5-d2d598b4c9", "status": "complete", "steps": 5000000}
+[277/1440] train balance-gru-dense-h24-s6-78f7778e97
+{"run_id": "balance-gru-dense-h24-s6-78f7778e97", "status": "complete", "steps": 5000000}
+[278/1440] train balance-gru-dense-h24-s7-5605f6c487
+{"run_id": "balance-gru-dense-h24-s7-5605f6c487", "status": "complete", "steps": 5000000}
+[279/1440] train balance-gru-dense-h24-s8-7e37579506
+{"run_id": "balance-gru-dense-h24-s8-7e37579506", "status": "complete", "steps": 5000000}
+[280/1440] train balance-gru-dense-h24-s9-65d631c5fc
+{"run_id": "balance-gru-dense-h24-s9-65d631c5fc", "status": "complete", "steps": 5000000}
+[281/1440] train balance-gru-dense-h32-s0-3b9e71e14f
+{"run_id": "balance-gru-dense-h32-s0-3b9e71e14f", "status": "complete", "steps": 5000000}
+[282/1440] train balance-gru-dense-h32-s1-ee4dd6c0c6
+{"run_id": "balance-gru-dense-h32-s1-ee4dd6c0c6", "status": "complete", "steps": 5000000}
+[283/1440] train balance-gru-dense-h32-s2-8171a3e10a
+{"run_id": "balance-gru-dense-h32-s2-8171a3e10a", "status": "complete", "steps": 5000000}
+[284/1440] train balance-gru-dense-h32-s3-6618b5a146
+{"run_id": "balance-gru-dense-h32-s3-6618b5a146", "status": "complete", "steps": 5000000}
+[285/1440] train balance-gru-dense-h32-s4-b974691df8
+{"run_id": "balance-gru-dense-h32-s4-b974691df8", "status": "complete", "steps": 5000000}
+[286/1440] train balance-gru-dense-h32-s5-22525e35fe
+{"run_id": "balance-gru-dense-h32-s5-22525e35fe", "status": "complete", "steps": 5000000}
+[287/1440] train balance-gru-dense-h32-s6-a36f77d88f
+{"run_id": "balance-gru-dense-h32-s6-a36f77d88f", "status": "complete", "steps": 5000000}
+[288/1440] train balance-gru-dense-h32-s7-0d928f81d4
+{"run_id": "balance-gru-dense-h32-s7-0d928f81d4", "status": "complete", "steps": 5000000}
+[289/1440] train balance-gru-dense-h32-s8-af2f4a761c
+{"run_id": "balance-gru-dense-h32-s8-af2f4a761c", "status": "complete", "steps": 5000000}
+[290/1440] train balance-gru-dense-h32-s9-b05a9f2d4f
+{"run_id": "balance-gru-dense-h32-s9-b05a9f2d4f", "status": "complete", "steps": 5000000}
+[291/1440] train balance-gru-dense-h64-s0-3eba1870e5
+{"run_id": "balance-gru-dense-h64-s0-3eba1870e5", "status": "complete", "steps": 5000000}
+[292/1440] train balance-gru-dense-h64-s1-b1aecfcdc4
+{"run_id": "balance-gru-dense-h64-s1-b1aecfcdc4", "status": "complete", "steps": 5000000}
+[293/1440] train balance-gru-dense-h64-s2-634ae0f341
+{"run_id": "balance-gru-dense-h64-s2-634ae0f341", "status": "complete", "steps": 5000000}
+[294/1440] train balance-gru-dense-h64-s3-409cbcf7e6
+{"run_id": "balance-gru-dense-h64-s3-409cbcf7e6", "status": "complete", "steps": 5000000}
+[295/1440] train balance-gru-dense-h64-s4-538598e51f
+{"run_id": "balance-gru-dense-h64-s4-538598e51f", "status": "complete", "steps": 5000000}
+[296/1440] train balance-gru-dense-h64-s5-be1012f364
+{"run_id": "balance-gru-dense-h64-s5-be1012f364", "status": "complete", "steps": 5000000}
+[297/1440] train balance-gru-dense-h64-s6-c659e93484
+{"run_id": "balance-gru-dense-h64-s6-c659e93484", "status": "complete", "steps": 5000000}
+[298/1440] train balance-gru-dense-h64-s7-9e91e86799
+{"run_id": "balance-gru-dense-h64-s7-9e91e86799", "status": "complete", "steps": 5000000}
+[299/1440] train balance-gru-dense-h64-s8-ae47926845
+{"run_id": "balance-gru-dense-h64-s8-ae47926845", "status": "complete", "steps": 5000000}
+[300/1440] train balance-gru-dense-h64-s9-69f11093b2
+{"run_id": "balance-gru-dense-h64-s9-69f11093b2", "status": "complete", "steps": 5000000}
+[301/1440] train balance-gru-ncp-h8-s0-91662f4da2
+{"run_id": "balance-gru-ncp-h8-s0-91662f4da2", "status": "complete", "steps": 5000000}
+[302/1440] train balance-gru-ncp-h8-s1-ed16939d36
+{"run_id": "balance-gru-ncp-h8-s1-ed16939d36", "status": "complete", "steps": 5000000}
+[303/1440] train balance-gru-ncp-h8-s2-84477ea91e
+{"run_id": "balance-gru-ncp-h8-s2-84477ea91e", "status": "complete", "steps": 5000000}
+[304/1440] train balance-gru-ncp-h8-s3-57020fa2ae
+{"run_id": "balance-gru-ncp-h8-s3-57020fa2ae", "status": "complete", "steps": 5000000}
+[305/1440] train balance-gru-ncp-h8-s4-66af64d77c
+{"run_id": "balance-gru-ncp-h8-s4-66af64d77c", "status": "complete", "steps": 5000000}
+[306/1440] train balance-gru-ncp-h8-s5-401f6167f6
+{"run_id": "balance-gru-ncp-h8-s5-401f6167f6", "status": "complete", "steps": 5000000}
+[307/1440] train balance-gru-ncp-h8-s6-f3aec2b7d7
+{"run_id": "balance-gru-ncp-h8-s6-f3aec2b7d7", "status": "complete", "steps": 5000000}
+[308/1440] train balance-gru-ncp-h8-s7-6e49c0ccea
+{"run_id": "balance-gru-ncp-h8-s7-6e49c0ccea", "status": "complete", "steps": 5000000}
+[309/1440] train balance-gru-ncp-h8-s8-4546f8ee32
+{"run_id": "balance-gru-ncp-h8-s8-4546f8ee32", "status": "complete", "steps": 5000000}
+[310/1440] train balance-gru-ncp-h8-s9-e5d92badae
+{"run_id": "balance-gru-ncp-h8-s9-e5d92badae", "status": "complete", "steps": 5000000}
+[311/1440] train balance-gru-ncp-h12-s0-ba16343095
+{"run_id": "balance-gru-ncp-h12-s0-ba16343095", "status": "complete", "steps": 5000000}
+[312/1440] train balance-gru-ncp-h12-s1-f5437b708d
+{"run_id": "balance-gru-ncp-h12-s1-f5437b708d", "status": "complete", "steps": 5000000}
+[313/1440] train balance-gru-ncp-h12-s2-531cc28873
+{"run_id": "balance-gru-ncp-h12-s2-531cc28873", "status": "complete", "steps": 5000000}
+[314/1440] train balance-gru-ncp-h12-s3-c49c211e20
+{"run_id": "balance-gru-ncp-h12-s3-c49c211e20", "status": "complete", "steps": 5000000}
+[315/1440] train balance-gru-ncp-h12-s4-201c048a4d
+{"run_id": "balance-gru-ncp-h12-s4-201c048a4d", "status": "complete", "steps": 5000000}
+[316/1440] train balance-gru-ncp-h12-s5-a8e7197a7f
+{"run_id": "balance-gru-ncp-h12-s5-a8e7197a7f", "status": "complete", "steps": 5000000}
+[317/1440] train balance-gru-ncp-h12-s6-72f63427c9
+{"run_id": "balance-gru-ncp-h12-s6-72f63427c9", "status": "complete", "steps": 5000000}
+[318/1440] train balance-gru-ncp-h12-s7-80122f52b3
+{"run_id": "balance-gru-ncp-h12-s7-80122f52b3", "status": "complete", "steps": 5000000}
+[319/1440] train balance-gru-ncp-h12-s8-1462ea7ed7
+{"run_id": "balance-gru-ncp-h12-s8-1462ea7ed7", "status": "complete", "steps": 5000000}
+[320/1440] train balance-gru-ncp-h12-s9-77ab280ebd
+{"run_id": "balance-gru-ncp-h12-s9-77ab280ebd", "status": "complete", "steps": 5000000}
+[321/1440] train balance-gru-ncp-h16-s0-0de3ff8855
+{"run_id": "balance-gru-ncp-h16-s0-0de3ff8855", "status": "complete", "steps": 5000000}
+[322/1440] train balance-gru-ncp-h16-s1-689c0bd7d3
+{"run_id": "balance-gru-ncp-h16-s1-689c0bd7d3", "status": "complete", "steps": 5000000}
+[323/1440] train balance-gru-ncp-h16-s2-2dc8f6c162
+{"run_id": "balance-gru-ncp-h16-s2-2dc8f6c162", "status": "complete", "steps": 5000000}
+[324/1440] train balance-gru-ncp-h16-s3-d26c660274
+{"run_id": "balance-gru-ncp-h16-s3-d26c660274", "status": "complete", "steps": 5000000}
+[325/1440] train balance-gru-ncp-h16-s4-288c40a2dd
+{"run_id": "balance-gru-ncp-h16-s4-288c40a2dd", "status": "complete", "steps": 5000000}
+[326/1440] train balance-gru-ncp-h16-s5-543ffe469d
+{"run_id": "balance-gru-ncp-h16-s5-543ffe469d", "status": "complete", "steps": 5000000}
+[327/1440] train balance-gru-ncp-h16-s6-931c6c559c
+{"run_id": "balance-gru-ncp-h16-s6-931c6c559c", "status": "complete", "steps": 5000000}
+[328/1440] train balance-gru-ncp-h16-s7-58693558d0
+{"run_id": "balance-gru-ncp-h16-s7-58693558d0", "status": "complete", "steps": 5000000}
+[329/1440] train balance-gru-ncp-h16-s8-794e218a37
+{"run_id": "balance-gru-ncp-h16-s8-794e218a37", "status": "complete", "steps": 5000000}
+[330/1440] train balance-gru-ncp-h16-s9-8975f32033
+{"run_id": "balance-gru-ncp-h16-s9-8975f32033", "status": "complete", "steps": 5000000}
+[331/1440] train balance-gru-ncp-h24-s0-0bf2901df1
+{"run_id": "balance-gru-ncp-h24-s0-0bf2901df1", "status": "complete", "steps": 5000000}
+[332/1440] train balance-gru-ncp-h24-s1-382a7b618b
+{"run_id": "balance-gru-ncp-h24-s1-382a7b618b", "status": "complete", "steps": 5000000}
+[333/1440] train balance-gru-ncp-h24-s2-39bdd8cd3a
+{"run_id": "balance-gru-ncp-h24-s2-39bdd8cd3a", "status": "complete", "steps": 5000000}
+[334/1440] train balance-gru-ncp-h24-s3-2d4ed39b3e
+{"run_id": "balance-gru-ncp-h24-s3-2d4ed39b3e", "status": "complete", "steps": 5000000}
+[335/1440] train balance-gru-ncp-h24-s4-2919199ac2
+{"run_id": "balance-gru-ncp-h24-s4-2919199ac2", "status": "complete", "steps": 5000000}
+[336/1440] train balance-gru-ncp-h24-s5-ed0caad34f
+{"run_id": "balance-gru-ncp-h24-s5-ed0caad34f", "status": "complete", "steps": 5000000}
+[337/1440] train balance-gru-ncp-h24-s6-0d7a5746d5
+{"run_id": "balance-gru-ncp-h24-s6-0d7a5746d5", "status": "complete", "steps": 5000000}
+[338/1440] train balance-gru-ncp-h24-s7-f8a3c18b6d
+{"run_id": "balance-gru-ncp-h24-s7-f8a3c18b6d", "status": "complete", "steps": 5000000}
+[339/1440] train balance-gru-ncp-h24-s8-0bab7c8cb4
+{"run_id": "balance-gru-ncp-h24-s8-0bab7c8cb4", "status": "complete", "steps": 5000000}
+[340/1440] train balance-gru-ncp-h24-s9-674386e519
+{"run_id": "balance-gru-ncp-h24-s9-674386e519", "status": "complete", "steps": 5000000}
+[341/1440] train balance-gru-ncp-h32-s0-e780f7e765
+{"run_id": "balance-gru-ncp-h32-s0-e780f7e765", "status": "complete", "steps": 5000000}
+[342/1440] train balance-gru-ncp-h32-s1-b82e12263b
+{"run_id": "balance-gru-ncp-h32-s1-b82e12263b", "status": "complete", "steps": 5000000}
+[343/1440] train balance-gru-ncp-h32-s2-0207281417
+{"run_id": "balance-gru-ncp-h32-s2-0207281417", "status": "complete", "steps": 5000000}
+[344/1440] train balance-gru-ncp-h32-s3-7f8a141a25
+{"run_id": "balance-gru-ncp-h32-s3-7f8a141a25", "status": "complete", "steps": 5000000}
+[345/1440] train balance-gru-ncp-h32-s4-dc3963c03f
+{"run_id": "balance-gru-ncp-h32-s4-dc3963c03f", "status": "complete", "steps": 5000000}
+[346/1440] train balance-gru-ncp-h32-s5-711eb2db6e
+{"run_id": "balance-gru-ncp-h32-s5-711eb2db6e", "status": "complete", "steps": 5000000}
+[347/1440] train balance-gru-ncp-h32-s6-bf83f780e4
+{"run_id": "balance-gru-ncp-h32-s6-bf83f780e4", "status": "complete", "steps": 5000000}
+[348/1440] train balance-gru-ncp-h32-s7-c2f53836ad
+{"run_id": "balance-gru-ncp-h32-s7-c2f53836ad", "status": "complete", "steps": 5000000}
+[349/1440] train balance-gru-ncp-h32-s8-25bd01f477
+{"run_id": "balance-gru-ncp-h32-s8-25bd01f477", "status": "complete", "steps": 5000000}
+[350/1440] train balance-gru-ncp-h32-s9-6dbd6eba1d
+{"run_id": "balance-gru-ncp-h32-s9-6dbd6eba1d", "status": "complete", "steps": 5000000}
+[351/1440] train balance-gru-ncp-h64-s0-739f39109c
+{"run_id": "balance-gru-ncp-h64-s0-739f39109c", "status": "complete", "steps": 5000000}
+[352/1440] train balance-gru-ncp-h64-s1-c0e3016e4c
+{"run_id": "balance-gru-ncp-h64-s1-c0e3016e4c", "status": "complete", "steps": 5000000}
+[353/1440] train balance-gru-ncp-h64-s2-4b681c8b3a
+{"run_id": "balance-gru-ncp-h64-s2-4b681c8b3a", "status": "complete", "steps": 5000000}
+[354/1440] train balance-gru-ncp-h64-s3-d97f9153af
+{"run_id": "balance-gru-ncp-h64-s3-d97f9153af", "status": "complete", "steps": 5000000}
+[355/1440] train balance-gru-ncp-h64-s4-fc6d323ad5
+{"run_id": "balance-gru-ncp-h64-s4-fc6d323ad5", "status": "complete", "steps": 5000000}
+[356/1440] train balance-gru-ncp-h64-s5-a75b5b94a4
+{"run_id": "balance-gru-ncp-h64-s5-a75b5b94a4", "status": "complete", "steps": 5000000}
+[357/1440] train balance-gru-ncp-h64-s6-a625cf53a8
+{"run_id": "balance-gru-ncp-h64-s6-a625cf53a8", "status": "complete", "steps": 5000000}
+[358/1440] train balance-gru-ncp-h64-s7-6c74f864e9
+{"run_id": "balance-gru-ncp-h64-s7-6c74f864e9", "status": "complete", "steps": 5000000}
+[359/1440] train balance-gru-ncp-h64-s8-efb9a05525
+{"run_id": "balance-gru-ncp-h64-s8-efb9a05525", "status": "complete", "steps": 5000000}
+[360/1440] train balance-gru-ncp-h64-s9-f49bb63f17
+{"run_id": "balance-gru-ncp-h64-s9-f49bb63f17", "status": "complete", "steps": 5000000}
+[361/1440] train balance-lstm-dense-h8-s0-466a1e565d
+{"run_id": "balance-lstm-dense-h8-s0-466a1e565d", "status": "complete", "steps": 5000000}
+[362/1440] train balance-lstm-dense-h8-s1-82bf6764dd
+{"run_id": "balance-lstm-dense-h8-s1-82bf6764dd", "status": "complete", "steps": 5000000}
+[363/1440] train balance-lstm-dense-h8-s2-716baad8e0
+{"run_id": "balance-lstm-dense-h8-s2-716baad8e0", "status": "complete", "steps": 5000000}
+[364/1440] train balance-lstm-dense-h8-s3-7ea10eb8bb
+{"run_id": "balance-lstm-dense-h8-s3-7ea10eb8bb", "status": "complete", "steps": 5000000}
+[365/1440] train balance-lstm-dense-h8-s4-61b22d6491
+{"run_id": "balance-lstm-dense-h8-s4-61b22d6491", "status": "complete", "steps": 5000000}
+[366/1440] train balance-lstm-dense-h8-s5-80dd421094
+{"run_id": "balance-lstm-dense-h8-s5-80dd421094", "status": "complete", "steps": 5000000}
+[367/1440] train balance-lstm-dense-h8-s6-70427c0ad9
+{"run_id": "balance-lstm-dense-h8-s6-70427c0ad9", "status": "complete", "steps": 5000000}
+[368/1440] train balance-lstm-dense-h8-s7-1790ade5dd
+{"run_id": "balance-lstm-dense-h8-s7-1790ade5dd", "status": "complete", "steps": 5000000}
+[369/1440] train balance-lstm-dense-h8-s8-c367a33aaa
+{"run_id": "balance-lstm-dense-h8-s8-c367a33aaa", "status": "complete", "steps": 5000000}
+[370/1440] train balance-lstm-dense-h8-s9-7a55ad2431
+{"run_id": "balance-lstm-dense-h8-s9-7a55ad2431", "status": "complete", "steps": 5000000}
+[371/1440] train balance-lstm-dense-h12-s0-3d34487eb6
+{"run_id": "balance-lstm-dense-h12-s0-3d34487eb6", "status": "complete", "steps": 5000000}
+[372/1440] train balance-lstm-dense-h12-s1-e4461892dd
+{"run_id": "balance-lstm-dense-h12-s1-e4461892dd", "status": "complete", "steps": 5000000}
+[373/1440] train balance-lstm-dense-h12-s2-20a11a3ecf
+{"run_id": "balance-lstm-dense-h12-s2-20a11a3ecf", "status": "complete", "steps": 5000000}
+[374/1440] train balance-lstm-dense-h12-s3-e23526d033
+{"run_id": "balance-lstm-dense-h12-s3-e23526d033", "status": "complete", "steps": 5000000}
+[375/1440] train balance-lstm-dense-h12-s4-11b497f05f
+{"run_id": "balance-lstm-dense-h12-s4-11b497f05f", "status": "complete", "steps": 5000000}
+[376/1440] train balance-lstm-dense-h12-s5-0fc41351ed
+{"run_id": "balance-lstm-dense-h12-s5-0fc41351ed", "status": "complete", "steps": 5000000}
+[377/1440] train balance-lstm-dense-h12-s6-da54de7919
+{"run_id": "balance-lstm-dense-h12-s6-da54de7919", "status": "complete", "steps": 5000000}
+[378/1440] train balance-lstm-dense-h12-s7-9a97e78a30
+{"run_id": "balance-lstm-dense-h12-s7-9a97e78a30", "status": "complete", "steps": 5000000}
+[379/1440] train balance-lstm-dense-h12-s8-d45c02a744
+{"run_id": "balance-lstm-dense-h12-s8-d45c02a744", "status": "complete", "steps": 5000000}
+[380/1440] train balance-lstm-dense-h12-s9-ee22addb2c
+{"run_id": "balance-lstm-dense-h12-s9-ee22addb2c", "status": "complete", "steps": 5000000}
+[381/1440] train balance-lstm-dense-h16-s0-a397923333
+{"run_id": "balance-lstm-dense-h16-s0-a397923333", "status": "complete", "steps": 5000000}
+[382/1440] train balance-lstm-dense-h16-s1-95faa719b1
+{"run_id": "balance-lstm-dense-h16-s1-95faa719b1", "status": "complete", "steps": 5000000}
+[383/1440] train balance-lstm-dense-h16-s2-0639fd17b4
+{"run_id": "balance-lstm-dense-h16-s2-0639fd17b4", "status": "complete", "steps": 5000000}
+[384/1440] train balance-lstm-dense-h16-s3-e15639538a
+{"run_id": "balance-lstm-dense-h16-s3-e15639538a", "status": "complete", "steps": 5000000}
+[385/1440] train balance-lstm-dense-h16-s4-3e1eae26c2
+{"run_id": "balance-lstm-dense-h16-s4-3e1eae26c2", "status": "complete", "steps": 5000000}
+[386/1440] train balance-lstm-dense-h16-s5-5759dd8104
+{"run_id": "balance-lstm-dense-h16-s5-5759dd8104", "status": "complete", "steps": 5000000}
+[387/1440] train balance-lstm-dense-h16-s6-119e497b51
+{"run_id": "balance-lstm-dense-h16-s6-119e497b51", "status": "complete", "steps": 5000000}
+[388/1440] train balance-lstm-dense-h16-s7-cdd4152d74
+{"run_id": "balance-lstm-dense-h16-s7-cdd4152d74", "status": "complete", "steps": 5000000}
+[389/1440] train balance-lstm-dense-h16-s8-98494ca79e
+{"run_id": "balance-lstm-dense-h16-s8-98494ca79e", "status": "complete", "steps": 5000000}
+[390/1440] train balance-lstm-dense-h16-s9-6bd040cfe0
+{"run_id": "balance-lstm-dense-h16-s9-6bd040cfe0", "status": "complete", "steps": 5000000}
+[391/1440] train balance-lstm-dense-h24-s0-aac86757bd
+{"run_id": "balance-lstm-dense-h24-s0-aac86757bd", "status": "complete", "steps": 5000000}
+[392/1440] train balance-lstm-dense-h24-s1-4c889fb562
+{"run_id": "balance-lstm-dense-h24-s1-4c889fb562", "status": "complete", "steps": 5000000}
+[393/1440] train balance-lstm-dense-h24-s2-dc617f9f85
+{"run_id": "balance-lstm-dense-h24-s2-dc617f9f85", "status": "complete", "steps": 5000000}
+[394/1440] train balance-lstm-dense-h24-s3-d2dd45ce6f
+{"run_id": "balance-lstm-dense-h24-s3-d2dd45ce6f", "status": "complete", "steps": 5000000}
+[395/1440] train balance-lstm-dense-h24-s4-a896c28ab5
+{"run_id": "balance-lstm-dense-h24-s4-a896c28ab5", "status": "complete", "steps": 5000000}
+[396/1440] train balance-lstm-dense-h24-s5-44197a44cb
+{"run_id": "balance-lstm-dense-h24-s5-44197a44cb", "status": "complete", "steps": 5000000}
+[397/1440] train balance-lstm-dense-h24-s6-437f6d3275
+{"run_id": "balance-lstm-dense-h24-s6-437f6d3275", "status": "complete", "steps": 5000000}
+[398/1440] train balance-lstm-dense-h24-s7-3eadb0c15a
+{"run_id": "balance-lstm-dense-h24-s7-3eadb0c15a", "status": "complete", "steps": 5000000}
+[399/1440] train balance-lstm-dense-h24-s8-862914f6cc
+{"run_id": "balance-lstm-dense-h24-s8-862914f6cc", "status": "complete", "steps": 5000000}
+[400/1440] train balance-lstm-dense-h24-s9-4afcd52383
+{"run_id": "balance-lstm-dense-h24-s9-4afcd52383", "status": "complete", "steps": 5000000}
+[401/1440] train balance-lstm-dense-h32-s0-5c36c4a3fd
+{"run_id": "balance-lstm-dense-h32-s0-5c36c4a3fd", "status": "complete", "steps": 5000000}
+[402/1440] train balance-lstm-dense-h32-s1-c3ee28e9bc
+{"run_id": "balance-lstm-dense-h32-s1-c3ee28e9bc", "status": "complete", "steps": 5000000}
+[403/1440] train balance-lstm-dense-h32-s2-3acfe04d5f
+{"run_id": "balance-lstm-dense-h32-s2-3acfe04d5f", "status": "complete", "steps": 5000000}
+[404/1440] train balance-lstm-dense-h32-s3-d8e7cbdfaf
+{"run_id": "balance-lstm-dense-h32-s3-d8e7cbdfaf", "status": "complete", "steps": 5000000}
+[405/1440] train balance-lstm-dense-h32-s4-7c5c09c790
+{"run_id": "balance-lstm-dense-h32-s4-7c5c09c790", "status": "complete", "steps": 5000000}
+[406/1440] train balance-lstm-dense-h32-s5-3f5c1742f0
+{"run_id": "balance-lstm-dense-h32-s5-3f5c1742f0", "status": "complete", "steps": 5000000}
+[407/1440] train balance-lstm-dense-h32-s6-984812509c
+{"run_id": "balance-lstm-dense-h32-s6-984812509c", "status": "complete", "steps": 5000000}
+[408/1440] train balance-lstm-dense-h32-s7-b419ba9b80
+{"run_id": "balance-lstm-dense-h32-s7-b419ba9b80", "status": "complete", "steps": 5000000}
+[409/1440] train balance-lstm-dense-h32-s8-adb4d79504
+{"run_id": "balance-lstm-dense-h32-s8-adb4d79504", "status": "complete", "steps": 5000000}
+[410/1440] train balance-lstm-dense-h32-s9-1eef066a28
+{"run_id": "balance-lstm-dense-h32-s9-1eef066a28", "status": "complete", "steps": 5000000}
+[411/1440] train balance-lstm-dense-h64-s0-181eed68a8
+{"run_id": "balance-lstm-dense-h64-s0-181eed68a8", "status": "complete", "steps": 5000000}
+[412/1440] train balance-lstm-dense-h64-s1-1d29c70d33
+{"run_id": "balance-lstm-dense-h64-s1-1d29c70d33", "status": "complete", "steps": 5000000}
+[413/1440] train balance-lstm-dense-h64-s2-b9872842f8
+{"run_id": "balance-lstm-dense-h64-s2-b9872842f8", "status": "complete", "steps": 5000000}
+[414/1440] train balance-lstm-dense-h64-s3-fdb3022e72
+{"run_id": "balance-lstm-dense-h64-s3-fdb3022e72", "status": "complete", "steps": 5000000}
+[415/1440] train balance-lstm-dense-h64-s4-4ed65668db
+{"run_id": "balance-lstm-dense-h64-s4-4ed65668db", "status": "complete", "steps": 5000000}
+[416/1440] train balance-lstm-dense-h64-s5-645172e5b5
+{"run_id": "balance-lstm-dense-h64-s5-645172e5b5", "status": "complete", "steps": 5000000}
+[417/1440] train balance-lstm-dense-h64-s6-5df8b1b62d
+{"run_id": "balance-lstm-dense-h64-s6-5df8b1b62d", "status": "complete", "steps": 5000000}
+[418/1440] train balance-lstm-dense-h64-s7-250a7a8de0
+{"run_id": "balance-lstm-dense-h64-s7-250a7a8de0", "status": "complete", "steps": 5000000}
+[419/1440] train balance-lstm-dense-h64-s8-e7ec37522b
+{"run_id": "balance-lstm-dense-h64-s8-e7ec37522b", "status": "complete", "steps": 5000000}
+[420/1440] train balance-lstm-dense-h64-s9-7854f0a4cb
+{"run_id": "balance-lstm-dense-h64-s9-7854f0a4cb", "status": "complete", "steps": 5000000}
+[421/1440] train balance-lstm-ncp-h8-s0-1c78c354cc
+{"run_id": "balance-lstm-ncp-h8-s0-1c78c354cc", "status": "complete", "steps": 5000000}
+[422/1440] train balance-lstm-ncp-h8-s1-0b4848f2b8
+{"run_id": "balance-lstm-ncp-h8-s1-0b4848f2b8", "status": "complete", "steps": 5000000}
+[423/1440] train balance-lstm-ncp-h8-s2-3132fbff22
+{"run_id": "balance-lstm-ncp-h8-s2-3132fbff22", "status": "complete", "steps": 5000000}
+[424/1440] train balance-lstm-ncp-h8-s3-e11da5046c
+{"run_id": "balance-lstm-ncp-h8-s3-e11da5046c", "status": "complete", "steps": 5000000}
+[425/1440] train balance-lstm-ncp-h8-s4-b003347b51
+{"run_id": "balance-lstm-ncp-h8-s4-b003347b51", "status": "complete", "steps": 5000000}
+[426/1440] train balance-lstm-ncp-h8-s5-db04bd1fa1
+{"run_id": "balance-lstm-ncp-h8-s5-db04bd1fa1", "status": "complete", "steps": 5000000}
+[427/1440] train balance-lstm-ncp-h8-s6-1363a9c48a
+{"run_id": "balance-lstm-ncp-h8-s6-1363a9c48a", "status": "complete", "steps": 5000000}
+[428/1440] train balance-lstm-ncp-h8-s7-4d6537acdf
+{"run_id": "balance-lstm-ncp-h8-s7-4d6537acdf", "status": "complete", "steps": 5000000}
+[429/1440] train balance-lstm-ncp-h8-s8-b45400f5b6
+{"run_id": "balance-lstm-ncp-h8-s8-b45400f5b6", "status": "complete", "steps": 5000000}
+[430/1440] train balance-lstm-ncp-h8-s9-53299fd8a9
+{"run_id": "balance-lstm-ncp-h8-s9-53299fd8a9", "status": "complete", "steps": 5000000}
+[431/1440] train balance-lstm-ncp-h12-s0-58f9f84194
+{"run_id": "balance-lstm-ncp-h12-s0-58f9f84194", "status": "complete", "steps": 5000000}
+[432/1440] train balance-lstm-ncp-h12-s1-f050f34599
+{"run_id": "balance-lstm-ncp-h12-s1-f050f34599", "status": "complete", "steps": 5000000}
+[433/1440] train balance-lstm-ncp-h12-s2-969119396a
+{"run_id": "balance-lstm-ncp-h12-s2-969119396a", "status": "complete", "steps": 5000000}
+[434/1440] train balance-lstm-ncp-h12-s3-00181fc5ef
+{"run_id": "balance-lstm-ncp-h12-s3-00181fc5ef", "status": "complete", "steps": 5000000}
+[435/1440] train balance-lstm-ncp-h12-s4-33085c9870
+{"run_id": "balance-lstm-ncp-h12-s4-33085c9870", "status": "complete", "steps": 5000000}
+[436/1440] train balance-lstm-ncp-h12-s5-b955e58449
+{"run_id": "balance-lstm-ncp-h12-s5-b955e58449", "status": "complete", "steps": 5000000}
+[437/1440] train balance-lstm-ncp-h12-s6-68c6e3e7a4
+{"run_id": "balance-lstm-ncp-h12-s6-68c6e3e7a4", "status": "complete", "steps": 5000000}
+[438/1440] train balance-lstm-ncp-h12-s7-06120ae3ef
+{"run_id": "balance-lstm-ncp-h12-s7-06120ae3ef", "status": "complete", "steps": 5000000}
+[439/1440] train balance-lstm-ncp-h12-s8-31f39fe324
+{"run_id": "balance-lstm-ncp-h12-s8-31f39fe324", "status": "complete", "steps": 5000000}
+[440/1440] train balance-lstm-ncp-h12-s9-09c004b1e7
+{"run_id": "balance-lstm-ncp-h12-s9-09c004b1e7", "status": "complete", "steps": 5000000}
+[441/1440] train balance-lstm-ncp-h16-s0-2cfe550c69
+{"run_id": "balance-lstm-ncp-h16-s0-2cfe550c69", "status": "complete", "steps": 5000000}
+[442/1440] train balance-lstm-ncp-h16-s1-d65f363d3b
+{"run_id": "balance-lstm-ncp-h16-s1-d65f363d3b", "status": "complete", "steps": 5000000}
+[443/1440] train balance-lstm-ncp-h16-s2-e5fdaca6c0
+{"run_id": "balance-lstm-ncp-h16-s2-e5fdaca6c0", "status": "complete", "steps": 5000000}
+[444/1440] train balance-lstm-ncp-h16-s3-f87412119d
+{"run_id": "balance-lstm-ncp-h16-s3-f87412119d", "status": "complete", "steps": 5000000}
+[445/1440] train balance-lstm-ncp-h16-s4-fdea11fbd8
+{"run_id": "balance-lstm-ncp-h16-s4-fdea11fbd8", "status": "complete", "steps": 5000000}
+[446/1440] train balance-lstm-ncp-h16-s5-5830b3b569
+{"run_id": "balance-lstm-ncp-h16-s5-5830b3b569", "status": "complete", "steps": 5000000}
+[447/1440] train balance-lstm-ncp-h16-s6-b122f84bce
+{"run_id": "balance-lstm-ncp-h16-s6-b122f84bce", "status": "complete", "steps": 5000000}
+[448/1440] train balance-lstm-ncp-h16-s7-3e6607e58a
+{"run_id": "balance-lstm-ncp-h16-s7-3e6607e58a", "status": "complete", "steps": 5000000}
+[449/1440] train balance-lstm-ncp-h16-s8-e8dbd11939
+{"run_id": "balance-lstm-ncp-h16-s8-e8dbd11939", "status": "complete", "steps": 5000000}
+[450/1440] train balance-lstm-ncp-h16-s9-7076b17793
+{"run_id": "balance-lstm-ncp-h16-s9-7076b17793", "status": "complete", "steps": 5000000}
+[451/1440] train balance-lstm-ncp-h24-s0-e5abf1a3ae
+{"run_id": "balance-lstm-ncp-h24-s0-e5abf1a3ae", "status": "complete", "steps": 5000000}
+[452/1440] train balance-lstm-ncp-h24-s1-ead3481b36
+{"run_id": "balance-lstm-ncp-h24-s1-ead3481b36", "status": "complete", "steps": 5000000}
+[453/1440] train balance-lstm-ncp-h24-s2-6a333518f3
+{"run_id": "balance-lstm-ncp-h24-s2-6a333518f3", "status": "complete", "steps": 5000000}
+[454/1440] train balance-lstm-ncp-h24-s3-912e4a456c
