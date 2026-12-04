@@ -44,6 +44,39 @@ Use `--task swingup` for swing-up and `--wiring ncp` for the structured version.
 
 Training automatically resumes from the latest checkpoint and skips completed work. `--stop-after-updates 5` provides a bounded interruption check. Each seed is trained once, saving successive budgets along the same trajectory. Add later budgets to continue training; past budgets that were never saved cannot be reconstructed.
 
+For concurrent training, run the launcher from the repository root. Start with one
+worker per GPU; each worker trains separate trajectories on its assigned device:
+
+```bash
+python -c "import torch; print('CUDA:', torch.cuda.is_available(), 'GPUs:', torch.cuda.device_count())"
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+python train_parallel.py --config configs/full.yaml --run-dir results/full --workers 2 --devices cuda:0 cuda:1
+```
+
+This requires a CUDA-enabled PyTorch build and a compatible NVIDIA driver. An
+unavailable device produces an error before the launcher writes run metadata;
+GPU requests do not silently fall back to CPU. GPU indices refer to devices
+visible to the process, including any `CUDA_VISIBLE_DEVICES` restriction.
+
+Try `--workers 4` for two workers per GPU if memory permits, and compare total
+training throughput with `--devices cpu --workers 16` on a 16-core CPU. Small
+policies, recurrent Python loops, and CPU environment simulation can limit GPU
+gains. No multi-GPU synchronization is needed: the models train independently.
+The launcher logs each worker's device and records the assignment in
+`manifest.json`. Without `--devices`, execution stays on CPU.
+
+To continue existing work, stop its previous launcher and rerun using the same
+configuration and output directory. Changing `--devices` or `--workers` preserves
+run IDs: completed runs are skipped and partial CPU/GPU runs resume with optimizer,
+environment, and recurrent state restored. Keep the companion `.runtime.pt` files.
+GPU checkpoints remain usable by the CPU evaluation commands. Switching device
+types can change numerical results and random draws, so CPU/GPU continuation is
+not bitwise equivalent to staying on one device. Device and resume origin are
+recorded alongside the training measurements; wall times also depend on device
+and concurrent load. Ctrl+C does not create an additional checkpoint, so work
+since the most recent saved checkpoint repeats on restart. Do not change PPO
+settings to accelerate this existing grid, as they determine run IDs.
+
 ## Evaluate and analyze
 
 After training, use the same configuration to evaluate, get interpretability results and budget:

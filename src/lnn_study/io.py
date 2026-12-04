@@ -44,10 +44,13 @@ def save_checkpoint(path, value):
     os.replace(tmp, path)
 
 
-def provenance():
+def provenance(device="cpu"):
     packages = ["torch", "ncps", "gymnasium", "stable-baselines3", "sb3-contrib", "numpy", "scipy", "scikit-learn", "pandas", "matplotlib", "PyYAML"]
     source = Path(__file__).parent
     source_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(source.glob("*.py")))).hexdigest()
+    device = torch.device(device)
     return {"python": platform.python_version(), "platform": platform.platform(), "source_hash": source_hash,
-            "processor": platform.processor(), "device": "cpu", "torch_threads": torch.get_num_threads(),
+            "processor": platform.processor(), "device": str(device), "torch_threads": torch.get_num_threads(),
+            **({"gpu_name": torch.cuda.get_device_name(device), "cuda_version": torch.version.cuda,
+                "cublas_workspace_config": os.environ.get("CUBLAS_WORKSPACE_CONFIG")} if device.type == "cuda" else {}),
             "packages": {p: importlib.metadata.version(p) for p in packages}}
